@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>金融消費評議資料庫與統計中控台 | 專業機構與監理版</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -40,14 +40,14 @@
             statusOk: '#10b981'
           },
           fontSize: {
-            'xs': '0.9rem',
-            'sm': '1.02rem',
-            'base': '1.15rem',
-            'lg': '1.28rem',
-            'xl': '1.45rem',
-            '2xl': '1.78rem',
-            '3xl': '2.25rem',
-            '4xl': '2.75rem',
+            'xs': '0.88rem',
+            'sm': '0.98rem',
+            'base': '1.08rem',
+            'lg': '1.22rem',
+            'xl': '1.38rem',
+            '2xl': '1.68rem',
+            '3xl': '2.1rem',
+            '4xl': '2.55rem',
           }
         }
       }
@@ -57,13 +57,21 @@
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
     
     * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 1.15rem;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.6;
       background-color: #f1f5f9;
       color: #0f172a;
       margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 640px) {
+      body { font-size: 1.08rem; line-height: 1.65; }
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     
@@ -92,11 +100,13 @@
       color: #ffffff;
     }
     .no-wrap-chip,
-    button,
     th {
       white-space: nowrap;
     }
-    .custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 6px; }
   </style>
 </head>
@@ -104,37 +114,37 @@
 
   <!-- Header Bar -->
   <header class="top-portal-header shadow-lg">
-    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-3">
+    <div class="max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-3">
         
         <!-- Agency Brand Identity -->
-        <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="navigateTo('portal-home')">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-regtech-500 to-gov-500 flex items-center justify-center text-white shadow-md shrink-0">
-            <i data-lucide="database" class="w-6 h-6"></i>
+        <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="navigateTo('portal-home')">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-regtech-500 to-gov-500 flex items-center justify-center text-white shadow-md shrink-0">
+            <i data-lucide="database" class="w-5 h-5 sm:w-6 sm:h-6"></i>
           </div>
-          <div class="whitespace-nowrap">
-            <div class="flex items-center gap-2">
-              <span class="text-lg sm:text-xl font-black tracking-tight text-white">金融消費評議資料庫與統計中控台</span>
-              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">專業機構版</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="text-base sm:text-xl font-black tracking-tight text-white truncate">金融消費評議資料庫與統計中控台</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0">專業機構版</span>
             </div>
-            <span class="hidden sm:block text-[11px] text-slate-300 font-mono tracking-wider">FINANCIAL OMBUDSMAN ANALYTICS & DATABASE PORTAL</span>
+            <span class="hidden md:block text-[11px] text-slate-300 font-mono tracking-wider truncate">FINANCIAL OMBUDSMAN ANALYTICS & DATABASE PORTAL</span>
           </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <nav class="hidden md:flex items-center space-x-2 shrink-0">
-          <button onclick="navigateTo('portal-home')" id="nav-portal-home" class="nav-tab active-tab px-4 py-2.5 rounded-lg text-base font-bold transition text-white flex items-center gap-2 whitespace-nowrap">
-            <i data-lucide="search" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <nav class="hidden md:flex items-center space-x-1.5 lg:space-x-2 shrink-0">
+          <button onclick="navigateTo('portal-home')" id="nav-portal-home" class="nav-tab active-tab px-3.5 lg:px-4 py-2.5 rounded-lg text-sm lg:text-base font-bold transition text-white flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="search" class="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0"></i>
             <span>評議資料庫檢索</span>
           </button>
-          <button onclick="navigateTo('portal-stats')" id="nav-portal-stats" class="nav-tab px-4 py-2.5 rounded-lg text-base font-bold transition text-slate-300 hover:text-white hover:bg-white/10 flex items-center gap-2 whitespace-nowrap">
-            <i data-lucide="bar-chart-big" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+          <button onclick="navigateTo('portal-stats')" id="nav-portal-stats" class="nav-tab px-3.5 lg:px-4 py-2.5 rounded-lg text-sm lg:text-base font-bold transition text-slate-300 hover:text-white hover:bg-white/10 flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="bar-chart-big" class="w-4 h-4 lg:w-5 lg:h-5 text-cyan-400 shrink-0"></i>
             <span>大數據統計儀表板</span>
           </button>
         </nav>
 
         <!-- Right Header Tools -->
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <div class="hidden xl:flex flex-col justify-center px-3.5 py-1.5 rounded-lg bg-gov-800 border border-slate-700 text-xs leading-tight whitespace-nowrap">
             <div class="flex items-center gap-1.5">
               <span class="relative flex h-2 w-2 shrink-0">
@@ -149,65 +159,84 @@
             </div>
           </div>
 
-          <button onclick="exportAuditReport()" class="inline-flex items-center gap-2 px-4 py-2.5 bg-gov-700 hover:bg-gov-500 text-white text-sm font-bold rounded-lg border border-slate-600 transition shadow-sm whitespace-nowrap shrink-0">
+          <button onclick="exportAuditReport()" class="hidden sm:inline-flex items-center gap-2 px-3.5 lg:px-4 py-2 lg:py-2.5 bg-gov-700 hover:bg-gov-500 text-white text-xs lg:text-sm font-bold rounded-lg border border-slate-600 transition shadow-sm whitespace-nowrap shrink-0">
             <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
             <span>匯出統計報表</span>
           </button>
           
-          <button onclick="toggleMobileNav()" class="md:hidden p-2 text-slate-300 hover:text-white focus:outline-none">
-            <i data-lucide="menu" class="w-7 h-7"></i>
+          <button onclick="toggleMobileNav()" aria-label="開啟選單" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
           </button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-800 bg-gov-900 px-4 py-3 space-y-2">
-      <button onclick="navigateTo('portal-home'); toggleMobileNav();" class="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-slate-200 hover:bg-white/10">評議資料庫檢索</button>
-      <button onclick="navigateTo('portal-stats'); toggleMobileNav();" class="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-slate-200 hover:bg-white/10">大數據統計儀表板</button>
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-800 bg-gov-900 px-4 py-4 space-y-2.5 shadow-2xl">
+      <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-gov-800/80 border border-slate-700/80 text-xs text-slate-300 mb-2">
+        <span class="flex items-center gap-2 font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="mobile-db-status">資料庫同步就緒</span>
+        </span>
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">專業機構版</span>
+      </div>
+      <button onclick="navigateTo('portal-home'); toggleMobileNav();" id="mobile-nav-portal-home" class="w-full text-left px-3.5 py-3 rounded-xl text-base font-bold bg-white/15 text-white flex items-center gap-2.5">
+        <i data-lucide="search" class="w-5 h-5 text-emerald-400"></i>
+        <span>評議資料庫檢索</span>
+      </button>
+      <button onclick="navigateTo('portal-stats'); toggleMobileNav();" id="mobile-nav-portal-stats" class="w-full text-left px-3.5 py-3 rounded-xl text-base font-bold text-slate-200 hover:bg-white/10 flex items-center gap-2.5">
+        <i data-lucide="bar-chart-big" class="w-5 h-5 text-cyan-400"></i>
+        <span>大數據統計儀表板</span>
+      </button>
+      <div class="pt-2 border-t border-slate-800">
+        <button onclick="exportAuditReport(); toggleMobileNav();" class="w-full px-3.5 py-2.5 rounded-xl bg-gov-700 hover:bg-gov-500 text-white text-sm font-bold flex items-center justify-center gap-2 border border-slate-600">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>匯出整合統計報表</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Notification Toast -->
-  <div id="toast" class="fixed top-24 right-6 z-50 transform translate-x-[130%] transition-transform duration-300 bg-gov-900 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-600 text-base">
-    <i id="toast-icon" data-lucide="info" class="w-6 h-6 text-emerald-400"></i>
-    <span id="toast-msg" class="font-medium">系統提示</span>
+  <div id="toast" class="fixed top-20 sm:top-24 left-3 right-3 sm:left-auto sm:right-6 z-50 transform -translate-y-[180%] sm:translate-y-0 sm:translate-x-[130%] transition-transform duration-300 bg-gov-900 text-white px-4 py-3.5 sm:px-5 sm:py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-600 text-sm sm:text-base max-w-md ml-auto">
+    <i id="toast-icon" data-lucide="info" class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg" class="font-medium leading-snug">系統提示</span>
   </div>
 
-  <main class="flex-grow max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-grow max-w-[1680px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
 
     <!-- ======================================================== -->
     <!-- SECTION 1: 評議資料庫檢索 (PORTAL HOME)                  -->
     <!-- ======================================================== -->
-    <section id="portal-home" class="portal-section active space-y-8">
+    <section id="portal-home" class="portal-section active space-y-6 sm:space-y-8">
       
       <!-- Database Sync Control Integrated in Home -->
-      <div class="bg-gov-900 border border-slate-700/80 rounded-2xl p-5 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-regtech-500/20 border border-regtech-500/30 flex items-center justify-center text-regtech-400 shrink-0">
-            <i data-lucide="database" class="w-6 h-6"></i>
+      <div class="bg-gov-900 border border-slate-700/80 rounded-2xl p-4 sm:p-5 text-white shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-regtech-500/20 border border-regtech-500/30 flex items-center justify-center text-regtech-400 shrink-0 mt-0.5 sm:mt-0">
+            <i data-lucide="database" class="w-5 h-5 sm:w-6 sm:h-6"></i>
           </div>
-          <div>
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 whitespace-nowrap">
-              <span class="font-bold text-base text-white">LLM 評議決定書結構化解析與程序不受理關聯資料庫</span>
-              <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">十四表關聯引擎</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm sm:text-base text-white leading-snug">LLM 評議決定書結構化解析與程序不受理關聯資料庫</span>
+              <span class="px-2 py-0.5 rounded text-[11px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">十四表關聯引擎</span>
             </div>
-            <p class="text-xs text-slate-300 mt-0.5">整合實體評議決定書（手術處置、駁回條款、法律三段論法）與程序不受理決定書（R01–R09 逐款細項解析）全庫檢索。</p>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">整合實體評議決定書（手術處置、駁回條款、法律三段論法）與程序不受理決定書（金保法第 24 條第 2 項第 1 款至第 9 款專項解析）全庫檢索。</p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 w-full md:w-auto justify-between md:justify-end shrink-0 whitespace-nowrap">
-          <div class="text-right">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto justify-between lg:justify-end shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800">
+          <div class="flex sm:block items-center justify-between sm:text-right">
             <div class="text-xs text-slate-400">目前收錄評議決定書總量</div>
-            <div id="stat-total-crawled-badge" class="text-lg font-black font-mono text-emerald-400">0 <span class="text-xs text-slate-400 font-normal">件</span></div>
+            <div id="stat-total-crawled-badge" class="text-base sm:text-lg font-black font-mono text-emerald-400">0 <span class="text-xs text-slate-400 font-normal">件</span></div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex items-center gap-2">
             <input type="file" id="manual-db-files" accept=".csv" multiple class="hidden" onchange="handleManualFileUpload(event)">
-            <button onclick="document.getElementById('manual-db-files').click()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-md whitespace-nowrap border border-slate-500">
+            <button onclick="document.getElementById('manual-db-files').click()" class="px-3.5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-md border border-slate-500">
               <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
               <span>本機選取檔案</span>
             </button>
-            <button onclick="reloadAllDatabase()" id="btn-sync-crawler-home" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-md whitespace-nowrap">
+            <button onclick="reloadAllDatabase()" id="btn-sync-crawler-home" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-md">
               <i id="crawler-refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
               <span>重新讀取資料庫</span>
             </button>
@@ -216,93 +245,93 @@
       </div>
 
       <!-- Core Operational KPI Metrics -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-slate-500 mb-2 gap-2 whitespace-nowrap">
-              <span class="text-sm font-bold tracking-wide">已收錄評議決定書總量</span>
-              <span class="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></span>
+            <div class="flex items-start justify-between text-slate-500 mb-2 gap-1.5">
+              <span class="text-xs sm:text-sm font-bold tracking-wide leading-snug">已收錄評議決定書總量</span>
+              <span class="p-1.5 sm:p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0"><i data-lucide="file-text" class="w-4 h-4 sm:w-5 sm:h-5"></i></span>
             </div>
-            <div class="text-3xl sm:text-4xl font-black text-gov-800 whitespace-nowrap"><span id="kpi-total-cases">0</span> <span class="text-sm font-normal text-slate-500">件</span></div>
+            <div class="text-2xl sm:text-4xl font-black text-gov-800"><span id="kpi-total-cases">0</span> <span class="text-xs sm:text-sm font-normal text-slate-500">件</span></div>
           </div>
-          <div class="text-xs text-slate-600 mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-100 whitespace-nowrap">
-            <span id="kpi-cases-breakdown" class="text-emerald-700 font-bold">實體決定書 0 件 ｜ 不受理 0 件</span>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 leading-snug">
+            <span id="kpi-cases-breakdown" class="text-emerald-700 font-bold">實體 0 件 ｜ 不受理 0 件</span>
           </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-slate-500 mb-2 gap-2 whitespace-nowrap">
-              <span class="text-sm font-bold tracking-wide">程序不受理款次標註總量</span>
-              <span class="p-2 bg-rose-50 text-rose-600 rounded-lg shrink-0"><i data-lucide="shield-x" class="w-5 h-5"></i></span>
+            <div class="flex items-start justify-between text-slate-500 mb-2 gap-1.5">
+              <span class="text-xs sm:text-sm font-bold tracking-wide leading-snug">程序不受理款次標註</span>
+              <span class="p-1.5 sm:p-2 bg-rose-50 text-rose-600 rounded-lg shrink-0"><i data-lucide="shield-x" class="w-4 h-4 sm:w-5 sm:h-5"></i></span>
             </div>
-            <div class="text-3xl sm:text-4xl font-black text-rose-700 whitespace-nowrap"><span id="kpi-total-inadmissible">0</span> <span class="text-sm font-normal text-slate-500">件</span></div>
+            <div class="text-2xl sm:text-4xl font-black text-rose-700"><span id="kpi-total-inadmissible">0</span> <span class="text-xs sm:text-sm font-normal text-slate-500">件</span></div>
           </div>
-          <div class="text-xs text-slate-600 mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-100 whitespace-nowrap">
-            <span class="text-rose-700 font-bold">涵蓋 R01～R09 九大專項細表關聯</span>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 leading-snug">
+            <span class="text-rose-700 font-bold">第 1～9 款九大專項細表關聯</span>
           </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-slate-500 mb-2 gap-2 whitespace-nowrap">
-              <span class="text-sm font-bold tracking-wide">醫療手術處置萃取筆數</span>
-              <span class="p-2 bg-amber-50 text-amber-600 rounded-lg shrink-0"><i data-lucide="stethoscope" class="w-5 h-5"></i></span>
+            <div class="flex items-start justify-between text-slate-500 mb-2 gap-1.5">
+              <span class="text-xs sm:text-sm font-bold tracking-wide leading-snug">醫療手術處置萃取筆數</span>
+              <span class="p-1.5 sm:p-2 bg-amber-50 text-amber-600 rounded-lg shrink-0"><i data-lucide="stethoscope" class="w-4 h-4 sm:w-5 sm:h-5"></i></span>
             </div>
-            <div class="text-3xl sm:text-4xl font-black text-amber-600 whitespace-nowrap"><span id="kpi-total-surgeries">0</span> <span class="text-sm font-normal text-slate-500">筆</span></div>
+            <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="kpi-total-surgeries">0</span> <span class="text-xs sm:text-sm font-normal text-slate-500">筆</span></div>
           </div>
-          <div class="text-xs text-slate-600 mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-100 whitespace-nowrap">
-            <span class="text-amber-700 font-bold">涵蓋手術名稱、部位、方式與證據句</span>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 leading-snug">
+            <span class="text-amber-700 font-bold">手術名稱、部位、方式與證據</span>
           </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-slate-500 mb-2 gap-2 whitespace-nowrap">
-              <span class="text-sm font-bold tracking-wide">實體駁回條款／三段論法</span>
-              <span class="p-2 bg-purple-50 text-purple-600 rounded-lg shrink-0"><i data-lucide="brain-circuit" class="w-5 h-5"></i></span>
+            <div class="flex items-start justify-between text-slate-500 mb-2 gap-1.5">
+              <span class="text-xs sm:text-sm font-bold tracking-wide leading-snug">實體駁回條款／三段論法</span>
+              <span class="p-1.5 sm:p-2 bg-purple-50 text-purple-600 rounded-lg shrink-0"><i data-lucide="brain-circuit" class="w-4 h-4 sm:w-5 sm:h-5"></i></span>
             </div>
-            <div class="text-3xl sm:text-4xl font-black text-purple-700 whitespace-nowrap"><span id="kpi-total-rejections">0</span> <span class="text-sm font-normal text-slate-500">條</span></div>
+            <div class="text-2xl sm:text-4xl font-black text-purple-700"><span id="kpi-total-rejections">0</span> <span class="text-xs sm:text-sm font-normal text-slate-500">條</span></div>
           </div>
-          <div class="text-xs text-slate-600 mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-100 whitespace-nowrap">
-            <span id="kpi-syllogism-note" class="text-purple-700 font-bold">含 0 件完整法律三段論法精析</span>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 leading-snug">
+            <span id="kpi-syllogism-note" class="text-purple-700 font-bold">含 0 件三段論法精析</span>
           </div>
         </div>
       </div>
 
-      <!-- Case Dossier Feed Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <!-- Case Dossier Feed Table / Cards -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 lg:p-8 shadow-sm space-y-5">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 whitespace-nowrap">
-              <i data-lucide="database" class="w-6 h-6 text-gov-700 shrink-0"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="database" class="w-5 h-5 sm:w-6 sm:h-6 text-gov-700 shrink-0"></i>
               <span>評議決定書全文智能檢索資料庫</span>
             </h3>
-            <p class="text-sm text-slate-500 mt-1">
-              支援 <span class="font-bold text-gov-700">案號／爭議類型／手術查詢</span>、<span class="font-bold text-cyan-700">相似案件語意比對</span> 及 <span class="font-bold text-purple-700">LLM 衍生特徵（R01–R09 款次／法條／術式）查詢</span>（點擊任一案號檢視完整精析）
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              支援案號條件篩選、相似案件比對與衍生特徵檢索，點擊案號可檢視精析。
             </p>
           </div>
           
           <!-- 三大查詢模式切換膠囊 -->
-          <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0 overflow-x-auto">
-            <button onclick="switchSearchMode('docId')" id="tab-search-docId" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full xl:w-auto overflow-x-auto no-scrollbar">
+            <button onclick="switchSearchMode('docId')" id="tab-search-docId" class="flex-1 xl:flex-initial justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="hash" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>1. 案號與條件查詢</span>
+              <span>1. 案號與條件</span>
             </button>
-            <button onclick="switchSearchMode('similar')" id="tab-search-similar" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5 whitespace-nowrap">
+            <button onclick="switchSearchMode('similar')" id="tab-search-similar" class="flex-1 xl:flex-initial justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="git-compare" class="w-4 h-4 text-cyan-600 shrink-0"></i>
-              <span>2. 相似案件查詢</span>
+              <span>2. 相似案件</span>
             </button>
-            <button onclick="switchSearchMode('nlp')" id="tab-search-nlp" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5 whitespace-nowrap">
+            <button onclick="switchSearchMode('nlp')" id="tab-search-nlp" class="flex-1 xl:flex-initial justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="brain-circuit" class="w-4 h-4 text-purple-600 shrink-0"></i>
-              <span>3. LLM 衍生特徵查詢</span>
+              <span>3. 衍生特徵</span>
             </button>
           </div>
         </div>
 
         <!-- 模式一：案號精準與條件查詢面板 -->
-        <div id="search-panel-docId" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div id="search-panel-docId" class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
               <input type="text" id="feed-search-input" oninput="filterDecisionFeed()" placeholder="搜尋案號、爭議類型、手術或請求內容..." class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-gov-500 bg-white">
@@ -327,7 +356,7 @@
             <div>
               <select id="feed-filter-syllogism" onchange="filterDecisionFeed()" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium outline-none focus:ring-2 focus:ring-gov-500 bg-white">
                 <option value="all">全部結構化標註維度</option>
-                <option value="r_code">具備 R01–R09 不受理事由標註</option>
+                <option value="r_code">具備第 1～9 款不受理事由標註</option>
                 <option value="syllogism">具備法律三段論法精析</option>
                 <option value="surgery">具備醫療手術處置萃取</option>
               </select>
@@ -338,8 +367,8 @@
         <!-- 模式二：相似案件查詢（語意特徵與案情比對） -->
         <div id="search-panel-similar" class="hidden bg-cyan-50/70 p-4 sm:p-5 rounded-xl border border-cyan-200 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="text-xs font-bold text-cyan-900 flex items-center gap-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4 text-cyan-600"></i>
+            <span class="text-xs font-bold text-cyan-900 flex items-start sm:items-center gap-1.5 leading-snug">
+              <i data-lucide="sparkles" class="w-4 h-4 text-cyan-600 shrink-0 mt-0.5 sm:mt-0"></i>
               <span>輸入手邊爭端事實、手術名稱或程序事由，系統將比對全庫決定書並計算語意相似度排行：</span>
             </span>
             <div class="flex flex-wrap gap-1.5">
@@ -348,41 +377,43 @@
               <button onclick="fillSimilarQuery('必要共同權利人未全體申請 繼承人')" class="text-[11px] px-2.5 py-1 rounded bg-white border border-cyan-300 text-cyan-800 hover:bg-cyan-100 font-bold transition">帶入：繼承人未全體申請</button>
             </div>
           </div>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" id="similar-case-query-input" placeholder="請描述案件關鍵事實（例如：靜脈曲張鹽水閉合術、理賠支票遲延給付、房貸違約金定價政策...）" class="flex-1 px-4 py-2.5 rounded-xl border border-cyan-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
-            <button onclick="runSimilarCaseSearch()" class="px-5 py-2.5 bg-cyan-700 hover:bg-cyan-600 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm">
-              <i data-lucide="git-compare" class="w-4 h-4"></i>
-              <span>比對相似判例</span>
-            </button>
-            <button onclick="resetAllSearchFilters()" class="px-3.5 py-2.5 bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 rounded-xl text-xs font-bold transition whitespace-nowrap">
-              重置
-            </button>
+          <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+            <input type="text" id="similar-case-query-input" placeholder="請描述案件關鍵事實（例如：靜脈曲張鹽水閉合術、理賠支票遲延給付...）" class="flex-1 px-4 py-2.5 rounded-xl border border-cyan-300 text-sm outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
+            <div class="grid grid-cols-3 sm:flex gap-2">
+              <button onclick="runSimilarCaseSearch()" class="col-span-2 px-4 sm:px-5 py-2.5 bg-cyan-700 hover:bg-cyan-600 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm">
+                <i data-lucide="git-compare" class="w-4 h-4"></i>
+                <span>比對相似判例</span>
+              </button>
+              <button onclick="resetAllSearchFilters()" class="px-3.5 py-2.5 bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                重置
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- 模式三：自然語言分析結果衍生查詢（LLM 結構化特徵反查） -->
         <div id="search-panel-nlp" class="hidden bg-purple-50/70 p-4 sm:p-5 rounded-xl border border-purple-200 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-purple-900 flex items-center gap-1.5">
-              <i data-lucide="cpu" class="w-4 h-4 text-purple-600"></i>
-              <span>依據 LLM 全文解析萃取之「R01–R09 不受理事由、法條依據與術式欄位」進行交集檢索：</span>
+              <i data-lucide="cpu" class="w-4 h-4 text-purple-600 shrink-0"></i>
+              <span>依據全文解析萃取之「法定不受理款次、法條依據與術式欄位」進行交集檢索：</span>
             </span>
             <button onclick="resetAllSearchFilters()" class="text-xs text-purple-700 hover:underline font-bold">清除所有條件</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-purple-900 mb-1">1. 金保法第 24 條第 2 項不受理款次（R01–R09）</label>
+              <label class="block text-[11px] font-bold text-purple-900 mb-1">1. 金保法第 24 條第 2 項不受理款次</label>
               <select id="nlp-filter-rcode" onchange="runNlpDerivedSearch()" class="w-full px-3 py-2 rounded-lg border border-purple-300 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500 bg-white">
                 <option value="all">不限不受理款次</option>
-                <option value="R01">R01：第 1 款－申請不合程式</option>
-                <option value="R02">R02：第 2 款－非屬金融消費爭議</option>
-                <option value="R03">R03：第 3 款－未先向金融服務業申訴</option>
-                <option value="R04">R04：第 4 款－申訴處理中未逾 30 日</option>
-                <option value="R05">R05：第 5 款－申請已逾法定期限</option>
-                <option value="R06">R06：第 6 款－當事人不適格</option>
-                <option value="R07">R07：第 7 款－曾申請評議而不成立</option>
-                <option value="R08">R08：第 8 款－已有確定判決／調解成立</option>
-                <option value="R09">R09：第 9 款－其他主管機關規定情形</option>
+                <option value="R01">第 1 款：申請不合程式</option>
+                <option value="R02">第 2 款：非屬金融消費爭議</option>
+                <option value="R03">第 3 款：未先向金融服務業申訴</option>
+                <option value="R04">第 4 款：申訴處理中未逾 30 日</option>
+                <option value="R05">第 5 款：申請已逾法定期限</option>
+                <option value="R06">第 6 款：當事人不適格</option>
+                <option value="R07">第 7 款：曾申請評議而不成立</option>
+                <option value="R08">第 8 款：已有確定判決／調解成立</option>
+                <option value="R09">第 9 款：其他主管機關規定情形</option>
               </select>
             </div>
             <div>
@@ -411,23 +442,29 @@
         </div>
 
         <!-- Result Count & Pagination Info -->
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <div>共篩選出 <span id="feed-result-count" class="font-mono font-bold text-gov-800">0</span> 筆評議決定書（目前顯示第 <span id="feed-showing-range" class="font-mono font-bold">0-0</span> 筆）</div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeFeedPage(-1)" id="btn-prev-page" class="px-3 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 font-bold text-slate-700">上一頁</button>
-            <span id="feed-page-indicator" class="font-mono font-bold text-slate-700">1 / 1</span>
-            <button onclick="changeFeedPage(1)" id="btn-next-page" class="px-3 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 font-bold text-slate-700">下一頁</button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-500">
+          <div>共篩選出 <span id="feed-result-count" class="font-mono font-bold text-gov-800">0</span> 筆評議決定書（顯示第 <span id="feed-showing-range" class="font-mono font-bold">0-0</span> 筆）</div>
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <button onclick="changeFeedPage(-1)" id="btn-prev-page" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 font-bold text-slate-700">上一頁</button>
+            <span id="feed-page-indicator" class="font-mono font-bold text-slate-700 px-2">1 / 1</span>
+            <button onclick="changeFeedPage(1)" id="btn-next-page" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 font-bold text-slate-700">下一頁</button>
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- 手機／直立平板專用卡片流 (< 1024px) -->
+        <div id="decision-feed-mobile-cards" class="lg:hidden space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 桌機／橫向平板專用表格 (>= 1024px) -->
+        <div class="hidden lg:block overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-sm whitespace-nowrap">
                 <th class="py-3 px-3">評議字號（點擊檢視精析）</th>
                 <th class="py-3 px-3">審查／就醫型態</th>
                 <th class="py-3 px-3">爭議類型／傷病與案情摘要</th>
-                <th class="py-3 px-3">LLM 衍生結構化標籤</th>
+                <th class="py-3 px-3">衍生結構化標籤</th>
                 <th class="py-3 px-3">請求／准許金額</th>
                 <th class="py-3 px-3">評議決定結果</th>
               </tr>
@@ -441,69 +478,69 @@
     </section>
 
     <!-- ======================================================== -->
-    <!-- SECTION 2: 大數據統計儀表板 (PORTAL STATS - 13 模組)      -->
+    <!-- SECTION 2: 大數據統計儀表板 (PORTAL STATS - 11 模組)      -->
     <!-- ======================================================== -->
-    <section id="portal-stats" class="portal-section space-y-8">
+    <section id="portal-stats" class="portal-section space-y-6 sm:space-y-8">
       
       <!-- Top Header & Data Pipeline Status -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-xl bg-gov-900 text-white flex items-center justify-center font-bold text-2xl shadow">
-              <i data-lucide="bar-chart-3" class="w-8 h-8 text-regtech-500"></i>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 lg:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-slate-200">
+          <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
+            <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-gov-900 text-white flex items-center justify-center font-bold text-2xl shadow shrink-0">
+              <i data-lucide="bar-chart-3" class="w-6 h-6 sm:w-8 sm:h-8 text-regtech-500"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">評議決定書全文衍生大數據統計儀表板</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900">評議決定書全文衍生大數據統計儀表板</h2>
                 <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">十四表全量實證統計</span>
               </div>
-              <p class="text-base text-slate-500 mt-0.5">涵蓋評議結果結構、R01～R09 各款次專項情境、程式缺失與補正漏斗、時效落點及醫療手術熱度統計</p>
+              <p class="text-xs sm:text-base text-slate-500 mt-1">涵蓋評議結果結構、金保法第 24 條第 2 項第 1～9 款專項情境、程式缺失與補正漏斗、時效落點及醫療手術熱度統計</p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="setYearPeriod('all')" id="btn-period-all" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-gov-800 text-white transition">全期累計樣本</button>
-            <button onclick="setYearPeriod('113')" id="btn-period-113" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">113 年度案件</button>
-            <button onclick="setYearPeriod('114')" id="btn-period-114" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">114–115 年度案件</button>
+          <div class="grid grid-cols-3 sm:flex flex-wrap items-center gap-2 w-full lg:w-auto">
+            <button onclick="setYearPeriod('all')" id="btn-period-all" class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white transition text-center">全期累計</button>
+            <button onclick="setYearPeriod('113')" id="btn-period-113" class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center">113 年度</button>
+            <button onclick="setYearPeriod('114')" id="btn-period-114" class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center">114–115 年</button>
           </div>
         </div>
 
-        <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-          <div class="flex items-center gap-2 text-slate-600">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span>所有統計圖表與指標卡片皆由系統從已載入之實體評議決定書庫與 R01～R09 程序不受理專項資料庫即時聚合運算生成。</span>
+        <div class="pt-4 sm:pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="flex items-start sm:items-center gap-2 text-slate-600">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 mt-1 sm:mt-0"></span>
+            <span>所有統計圖表與指標卡片皆由系統從已載入之實體評議決定書庫與第 1～9 款程序不受理專項資料庫即時聚合運算生成。</span>
           </div>
-          <div id="stats-sample-badge" class="font-bold text-gov-800 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 font-mono">
+          <div id="stats-sample-badge" class="font-bold text-gov-800 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 font-mono self-start sm:self-auto shrink-0">
             目前基準解析決定書：0 篇
           </div>
         </div>
       </div>
 
-      <!-- ROW 1: 指標 01 (R01~R09 不受理分佈) & 指標 02 (裁判結果統計圓餅圖) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <!-- ROW 1: 指標 01 (第 1～9 款不受理分佈) & 指標 02 (裁判結果統計圓餅圖) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div class="lg:col-span-7 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">指標 01 ｜ 程序駁回總覽</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">金保法第 24 條第 2 項：R01～R09 不受理案件分佈</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">金保法第 24 條第 2 項：第 1～9 款不受理案件分佈</h3>
             </div>
             <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">水平長條圖</span>
           </div>
-          <div class="h-80 w-full">
+          <div class="h-72 sm:h-80 w-full">
             <canvas id="chart-inadmissible-1to9"></canvas>
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="lg:col-span-5 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">指標 02 ｜ 全庫評議結局分佈</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">程序不受理與實體評議結果比例</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">程序不受理與實體評議結果比例</h3>
             </div>
             <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">環圈圖</span>
           </div>
 
-          <div class="h-64 my-auto">
+          <div class="h-56 sm:h-64 my-auto">
             <canvas id="chart-verdict-pie"></canvas>
           </div>
 
@@ -513,46 +550,44 @@
         </div>
       </div>
 
-      <!-- ROW 2: 指標 03 (R01 程式缺失細項與補正成效分析) & 指標 04 (R02 非屬金融消費爭議情境分布) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- 指標 03: R01 程式缺失與補正成效 -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
+      <!-- ROW 2: 指標 03 (第 1 款程式缺失細項與補正成效) & 指標 04 (第 2 款非屬金融消費爭議情境分布) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- 指標 03: 第 1 款程式缺失與補正成效 -->
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
           <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">指標 03 ｜ 第 1 款（R01）專項實證分析</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-0.5">程式缺失細項排行與補正成效漏斗</h3>
+                <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">指標 03 ｜ 第 1 款（申請不合程式）專項實證分析</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">程式缺失細項排行與補正成效漏斗</h3>
               </div>
-              <span id="r01-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-50 text-purple-800 border border-purple-200">R01 樣本：0 件</span>
+              <span id="r01-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-50 text-purple-800 border border-purple-200">第 1 款樣本：0 件</span>
             </div>
 
-            <!-- 補正結果比例卡片 -->
-            <div id="r01-rectify-outcome-cards" class="grid grid-cols-3 gap-2.5 text-center text-xs">
+            <div id="r01-rectify-outcome-cards" class="grid grid-cols-3 gap-2 text-center text-xs">
               <!-- Dynamically populated -->
             </div>
 
-            <!-- 初始 vs 最終剩餘缺失排行 -->
             <div id="stat-r01-defects-container" class="space-y-3 pt-1">
               <!-- Dynamically populated -->
             </div>
           </div>
 
           <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 text-xs text-purple-900/90 leading-relaxed">
-            <strong>實證觀察：</strong>逾九成 R01 案件涉及「請求標的不明確」，且多數案件即便收到補正通知仍因「未補正」或「補正不足（仍未具體載明可強制執行之給付金額）」而遭程序駁回。
+            <strong>實證觀察：</strong>逾九成第 1 款案件涉及「請求標的不明確」，且多數案件即便收到補正通知仍因「未補正」或「補正不足（仍未具體載明可強制執行之給付金額）」而遭程序駁回。
           </div>
         </div>
 
-        <!-- 指標 04: R02 非屬金融消費爭議情境分布 -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+        <!-- 指標 04: 第 2 款非屬金融消費爭議情境分布 -->
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">指標 04 ｜ 第 2 款（R02）專項實證分析</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-0.5">非屬金融消費爭議之誤判情境 Top 8</h3>
+                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">指標 04 ｜ 第 2 款（非屬金融消費爭議）專項實證分析</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">非屬金融消費爭議之誤判情境 Top 8</h3>
               </div>
-              <span id="r02-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-sky-50 text-sky-800 border border-sky-200">R02 樣本：0 件</span>
+              <span id="r02-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-sky-50 text-sky-800 border border-sky-200">第 2 款樣本：0 件</span>
             </div>
-            <div class="h-80 w-full mt-4">
+            <div class="h-72 sm:h-80 w-full mt-4">
               <canvas id="chart-r02-scenarios"></canvas>
             </div>
           </div>
@@ -563,25 +598,23 @@
         </div>
       </div>
 
-      <!-- ROW 3: 指標 05 (R06 當事人不適格態樣與主體拆解) & 指標 06 (R08 既有司法／調解程序排他結構) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- 指標 05: R06 當事人不適格態樣與主體拆解 -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
+      <!-- ROW 3: 指標 05 (第 6 款當事人不適格態樣與主體拆解) & 指標 06 (第 8 款既有司法／調解程序排他結構) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- 指標 05: 第 6 款當事人不適格態樣與主體拆解 -->
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
           <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">指標 05 ｜ 第 6 款（R06）專項實證分析</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-0.5">當事人不適格主體與具體態樣拆解</h3>
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">指標 05 ｜ 第 6 款（當事人不適格）專項實證分析</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">當事人不適格主體與具體態樣拆解</h3>
               </div>
-              <span id="r06-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200">R06 樣本：0 件</span>
+              <span id="r06-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200">第 6 款樣本：0 件</span>
             </div>
 
-            <!-- 不適格對象比例條 -->
-            <div id="r06-subject-cards" class="grid grid-cols-3 gap-2.5 text-center text-xs">
+            <div id="r06-subject-cards" class="grid grid-cols-3 gap-2 text-center text-xs">
               <!-- Dynamically populated -->
             </div>
 
-            <!-- R06 具體程序情境排行 -->
             <div id="stat-r06-scenarios-container" class="space-y-3 pt-1">
               <!-- Dynamically populated -->
             </div>
@@ -592,37 +625,37 @@
           </div>
         </div>
 
-        <!-- 指標 06: R08 既有司法／調解程序排他結構 -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <!-- 指標 06: 第 8 款既有司法／調解程序排他結構 -->
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">指標 06 ｜ 第 8 款（R08）專項實證分析</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">既有確定判決／和解／調解程序排他結構</h3>
+              <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">指標 06 ｜ 第 8 款（已有確定／成立程序）專項實證分析</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">既有確定判決／和解／調解程序排他結構</h3>
             </div>
-            <span id="r08-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200">R08 樣本：0 件</span>
+            <span id="r08-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200">第 8 款樣本：0 件</span>
           </div>
 
-          <div class="h-60 my-auto">
+          <div class="h-56 sm:h-60 my-auto">
             <canvas id="chart-r08-existing"></canvas>
           </div>
 
-          <div id="r08-summary-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center text-xs">
+          <div id="r08-summary-cards" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center text-xs">
             <!-- Dynamically populated -->
           </div>
         </div>
       </div>
 
-      <!-- ROW 4: 指標 07 (R09 主管機關排除事由細分) & 指標 08 (R04／R05 程序時效落點分析 + R07 重複申請態樣) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- 指標 07: R09 主管機關排除事由細分 -->
-        <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
+      <!-- ROW 4: 指標 07 (第 9 款主管機關排除事由細分) & 指標 08 (第 4、5、7 款時效與重複申請態樣) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- 指標 07: 第 9 款主管機關排除事由細分 -->
+        <div class="lg:col-span-5 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
           <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">指標 07 ｜ 第 9 款（R09）專項實證分析</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-0.5">主管機關公告排除事由細分</h3>
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">指標 07 ｜ 第 9 款（其他規定排除情形）專項實證分析</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">主管機關公告排除事由細分</h3>
               </div>
-              <span id="r09-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">R09 樣本：0 件</span>
+              <span id="r09-sample-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">第 9 款樣本：0 件</span>
             </div>
 
             <div id="stat-r09-container" class="space-y-3.5 pt-1">
@@ -635,23 +668,22 @@
           </div>
         </div>
 
-        <!-- 指標 08: R04／R05 程序時效落點 & R07 重複申請態樣 -->
-        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
+        <!-- 指標 08: 第 4、5 款程序時效落點 & 第 7 款重複申請態樣 -->
+        <div class="lg:col-span-7 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
           <div class="space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">指標 08 ｜ 第 4、5、7 款（R04・R05・R07）專項統計</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-0.5">程序時效日數落點與重複申請前案終結態樣</h3>
+                <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">指標 08 ｜ 第 4、5、7 款專項統計</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">程序時效日數落點與重複申請前案終結態樣</h3>
               </div>
               <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200">時效與禁反言</span>
             </div>
 
-            <!-- R04 & R05 時效指標雙卡 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-amber-900">R04｜申訴未逾 30 日即搶先送件</span>
-                  <span id="r04-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">0 件</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black text-amber-900">第 4 款｜申訴未逾 30 日即搶先送件</span>
+                  <span id="r04-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">0 件</span>
                 </div>
                 <div id="r04-timing-stats" class="text-xs text-slate-700 space-y-1">
                   <!-- Dynamically populated -->
@@ -659,9 +691,9 @@
               </div>
 
               <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-rose-900">R05｜逾收覆後 60 日不變期間</span>
-                  <span id="r05-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">0 件</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black text-rose-900">第 5 款｜逾收覆後 60 日不變期間</span>
+                  <span id="r05-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 shrink-0">0 件</span>
                 </div>
                 <div id="r05-timing-stats" class="text-xs text-slate-700 space-y-1">
                   <!-- Dynamically populated -->
@@ -669,11 +701,10 @@
               </div>
             </div>
 
-            <!-- R07 重複申請前案終結情形 -->
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-slate-800">R07｜曾申請評議而不成立（重複申請前案終結情形）</span>
-                <span id="r07-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800">0 件</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-slate-800">第 7 款｜曾申請評議而不成立（重複申請前案終結情形）</span>
+                <span id="r07-count-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800 shrink-0">0 件</span>
               </div>
               <div id="r07-outcome-bars" class="space-y-2">
                 <!-- Dynamically populated -->
@@ -682,31 +713,31 @@
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-            <strong>實證觀察：</strong>R05 逾期案件之中位數為 <strong>64 天</strong>，顯示多數逾期案件僅晚了數日送達；R07 重複申請案件中，近七成前案係因申請人「逾期未回覆是否接受決定」而視為不成立。
+            <strong>實證觀察：</strong>第 5 款逾期案件之中位數為 <strong>64 天</strong>，顯示多數逾期案件僅晚了數日送達；第 7 款重複申請案件中，近七成前案係因申請人「逾期未回覆是否接受決定」而視為不成立。
           </div>
         </div>
       </div>
 
       <!-- ROW 5: 指標 09 (實體引用條款熱度 Top 5) & 指標 10 (常見爭議手術熱度 Top 5) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">指標 09 ｜ 實體裁判法理與條款依據</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">評議書引用條款與規範熱度 Top 5 排行榜</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">評議書引用條款與規範熱度 Top 5 排行榜</h3>
             </div>
-            <i data-lucide="book-open" class="w-5 h-5 text-indigo-600"></i>
+            <i data-lucide="book-open" class="w-5 h-5 text-indigo-600 shrink-0"></i>
           </div>
           <div id="stat-top5-laws-container" class="space-y-3.5">
             <!-- Dynamically rendered -->
           </div>
         </div>
 
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="lg:col-span-6 bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">指標 10 ｜ 醫療險高頻爭點</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">常見爭議手術與處置熱度 Top 5</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">常見爭議手術與處置熱度 Top 5</h3>
             </div>
             <button onclick="toggleAllSurgeriesView()" id="btn-toggle-surgeries" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
               展開全部手術清單
@@ -718,23 +749,23 @@
         </div>
       </div>
 
-      <!-- ROW 6: 指標 11 (不受理案件高頻原始爭議類型 Top 5) -->
-      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+      <!-- ROW 6: 指標 11 (不受理案件高頻原始爭議類型 Top 8) -->
+      <div class="bg-white p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <span class="text-xs font-bold text-cyan-600 uppercase tracking-wider">指標 11 ｜ 程序不受理案件爭議結構</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-0.5">不受理案件高頻原始爭議類型 Top 8 與實體就醫型態觀察</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">不受理案件高頻原始爭議類型 Top 8 與實體就醫型態觀察</h3>
           </div>
           <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 self-start sm:self-auto">全庫聚合統計</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 h-64 w-full">
+          <div class="lg:col-span-7 h-64 sm:h-72 w-full">
             <canvas id="chart-processing-days"></canvas>
           </div>
-          <div class="lg:col-span-5 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="lg:col-span-5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div class="text-sm font-bold text-gov-800 flex items-center gap-1.5">
-              <i data-lucide="layers" class="w-4 h-4 text-cyan-600"></i>
+              <i data-lucide="layers" class="w-4 h-4 text-cyan-600 shrink-0"></i>
               <span>實體與程序案件交叉結構摘要：</span>
             </div>
             <ul id="surgery-insight-list" class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
@@ -749,31 +780,30 @@
   </main>
 
   <!-- Decision Detail & AI Tokenization Analysis Modal -->
-  <div id="decision-detail-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white rounded-2xl max-w-6xl w-full p-6 sm:p-10 space-y-6 shadow-2xl border border-slate-200 max-h-[94vh] overflow-y-auto custom-scroll">
+  <div id="decision-detail-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 lg:p-6">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-6xl w-full p-4 sm:p-6 lg:p-10 space-y-5 sm:space-y-6 shadow-2xl border border-slate-200 max-h-[92vh] sm:max-h-[94vh] overflow-y-auto custom-scroll">
       
       <!-- Modal Header -->
-      <div class="flex items-start justify-between pb-4 border-b border-slate-200 gap-4">
-        <div class="flex items-center gap-4">
-          <span class="w-13 h-13 p-3 rounded-xl bg-gov-900 text-regtech-400 flex items-center justify-center font-bold shadow-md shrink-0">
-            <i data-lucide="brain-circuit" class="w-7 h-7"></i>
+      <div class="flex items-start justify-between pb-3.5 sm:pb-4 border-b border-slate-200 gap-3">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+          <span class="w-10 h-10 sm:w-13 sm:h-13 p-2.5 sm:p-3 rounded-xl bg-gov-900 text-regtech-400 flex items-center justify-center font-bold shadow-md shrink-0">
+            <i data-lucide="brain-circuit" class="w-5 h-5 sm:w-7 sm:h-7"></i>
           </span>
-          <div>
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 whitespace-nowrap">
-              <span id="modal-doc-id" class="text-sm font-mono font-bold bg-gov-100 text-gov-800 px-3 py-1 rounded">-</span>
-              <span id="modal-doc-industry-badge" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-700">-</span>
-              <span id="modal-doc-model-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">-</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span id="modal-doc-id" class="text-xs sm:text-sm font-mono font-bold bg-gov-100 text-gov-800 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded">-</span>
+              <span id="modal-doc-industry-badge" class="text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded bg-slate-100 text-slate-700">-</span>
             </div>
-            <h3 id="modal-doc-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">評議決定書 AI 爭點與結構化精析</h3>
+            <h3 id="modal-doc-title" class="text-lg sm:text-2xl font-black text-slate-900 mt-1.5 leading-snug">評議決定書 AI 爭點與結構化精析</h3>
           </div>
         </div>
-        <button onclick="closeDecisionModal()" class="text-slate-400 hover:text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition shrink-0">
+        <button onclick="closeDecisionModal()" aria-label="關閉視窗" class="text-slate-400 hover:text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition shrink-0">
           <i data-lucide="x" class="w-6 h-6"></i>
         </button>
       </div>
 
       <!-- Quick KPI Chips -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs bg-slate-50 p-5 rounded-xl border border-slate-200">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
         <div>
           <div id="modal-kpi1-label" class="text-slate-400 font-semibold">請求金額 / 准許金額</div>
           <div id="modal-doc-amount" class="font-bold text-gov-800 font-mono text-sm mt-1">-</div>
@@ -788,14 +818,14 @@
         </div>
       </div>
 
-      <!-- Section 1: Extracted Surgeries / R-Codes & Tags -->
-      <div class="bg-slate-900 text-slate-200 p-5 rounded-xl border border-slate-700 space-y-2.5">
-        <div class="flex items-center justify-between text-xs whitespace-nowrap">
+      <!-- Section 1: Extracted Surgeries / Clauses & Tags -->
+      <div class="bg-slate-900 text-slate-200 p-4 sm:p-5 rounded-xl border border-slate-700 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span id="modal-sec1-title" class="font-bold text-emerald-400 flex items-center gap-1.5">
-            <i data-lucide="tags" class="w-4 h-4"></i>
+            <i data-lucide="tags" class="w-4 h-4 shrink-0"></i>
             <span>結構化特徵與法理標籤萃取</span>
           </span>
-          <span class="text-slate-400 font-mono">Structured Legal & Medical NER</span>
+          <span class="text-slate-400 font-mono text-[11px]">Structured Legal & Medical NER</span>
         </div>
         <div id="modal-nlp-tags" class="flex flex-wrap gap-2 pt-1"></div>
         <div id="modal-surgery-evidence" class="text-xs text-slate-300 pt-2 border-t border-slate-800 leading-relaxed"></div>
@@ -803,53 +833,53 @@
 
       <!-- Section 2: Legal Syllogism (三段論法) if available -->
       <div id="modal-syllogism-section" class="hidden space-y-3">
-        <h4 class="font-bold text-slate-900 flex items-center gap-2 text-base whitespace-nowrap">
-          <i data-lucide="scale" class="w-5 h-5 text-purple-600"></i>
+        <h4 class="font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
+          <i data-lucide="scale" class="w-5 h-5 text-purple-600 shrink-0"></i>
           <span>法律三段論法精析（大前提・小前提・涵攝結論）</span>
         </h4>
         <div id="modal-syllogism-list" class="space-y-4"></div>
       </div>
 
-      <!-- Section 3: Dispute Issue & Rejection Reasons / R01-R09 Matrix -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Section 3: Dispute Issue & Rejection Reasons / Clause Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         <div>
-          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-base mb-2 whitespace-nowrap">
-            <i data-lucide="help-circle" class="w-5 h-5 text-gov-700"></i>
+          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base mb-2">
+            <i data-lucide="help-circle" class="w-5 h-5 text-gov-700 shrink-0"></i>
             <span id="modal-sec3-left-title">核心爭點與請求標的</span>
           </h4>
-          <div id="modal-doc-summary" class="p-5 bg-blue-50/70 rounded-xl text-slate-800 text-sm leading-relaxed border border-blue-200 font-medium space-y-2"></div>
+          <div id="modal-doc-summary" class="p-4 sm:p-5 bg-blue-50/70 rounded-xl text-slate-800 text-xs sm:text-sm leading-relaxed border border-blue-200 font-medium space-y-2"></div>
         </div>
 
         <div>
-          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-base mb-2 whitespace-nowrap">
-            <i data-lucide="file-warning" class="w-5 h-5 text-rose-600"></i>
+          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base mb-2">
+            <i data-lucide="file-warning" class="w-5 h-5 text-rose-600 shrink-0"></i>
             <span id="modal-sec3-right-title">駁回依據／不受理事由檢核明細</span>
           </h4>
-          <div id="modal-doc-reasons" class="p-5 bg-rose-50/50 rounded-xl text-slate-800 text-sm leading-relaxed border border-rose-200 space-y-2.5 max-h-80 overflow-y-auto custom-scroll"></div>
+          <div id="modal-doc-reasons" class="p-4 sm:p-5 bg-rose-50/50 rounded-xl text-slate-800 text-xs sm:text-sm leading-relaxed border border-rose-200 space-y-2.5 max-h-80 overflow-y-auto custom-scroll"></div>
         </div>
       </div>
 
       <!-- Section 4: Precedent & Similar Cases -->
       <div class="pt-4 border-t border-slate-200 space-y-3">
-        <div class="flex items-center justify-between whitespace-nowrap">
-          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-base">
-            <i data-lucide="git-branch" class="w-5 h-5 text-cyan-600"></i>
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <h4 class="font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
+            <i data-lucide="git-branch" class="w-5 h-5 text-cyan-600 shrink-0"></i>
             <span>智慧關聯：同類型前案比對</span>
           </h4>
-          <span class="text-xs text-slate-400">依爭議類型、手術或款次特徵自動配對</span>
+          <span class="text-xs text-slate-400">依爭議類型、手術或適用款次特徵自動配對</span>
         </div>
-        <div id="modal-similar-cases-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="modal-similar-cases-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 whitespace-nowrap">
+      <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
         <span class="text-xs text-slate-400">資料來源：金融消費評議中心公開評議書結構化資料庫</span>
-        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-          <button onclick="copyAIAnalysisSummary()" class="px-4 py-2.5 bg-gov-700 hover:bg-gov-500 text-white rounded-xl text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <button onclick="copyAIAnalysisSummary()" class="px-4 py-2.5 bg-gov-700 hover:bg-gov-500 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
             <i data-lucide="copy" class="w-4 h-4"></i>
             <span>複製分析報告</span>
           </button>
-          <button onclick="closeDecisionModal()" class="px-4 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl text-sm font-bold transition whitespace-nowrap">
+          <button onclick="closeDecisionModal()" class="px-4 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl text-sm font-bold transition">
             關閉視窗
           </button>
         </div>
@@ -858,11 +888,11 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-gov-900 text-slate-400 text-sm border-t border-slate-800 py-10 mt-16">
-    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+  <footer class="bg-gov-900 text-slate-400 text-sm border-t border-slate-800 py-8 sm:py-10 mt-12 sm:mt-16">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
       <div class="space-y-1 text-center md:text-left">
-        <div class="flex items-center justify-center md:justify-start gap-2 text-white font-bold text-base">
-          <i data-lucide="database" class="w-5 h-5 text-regtech-500"></i>
+        <div class="flex items-center justify-center md:justify-start gap-2 text-white font-bold text-sm sm:text-base">
+          <i data-lucide="database" class="w-5 h-5 text-regtech-500 shrink-0"></i>
           <span>金融消費評議資料庫與統計中控台 ｜ 專業機構版</span>
         </div>
         <p class="text-xs text-slate-400">專供金融監督主管機關、特許金融服務業法遵室與消保評議仲裁委員會調閱研判。</p>
@@ -876,18 +906,18 @@
 
   <script>
     // ========================================================
-    // R01-R09 法定款次對照字典
+    // 金保法第 24 條第 2 項第 1～9 款法定款次對照字典（純款次顯示）
     // ========================================================
-    const R_CODE_META = {
-      'R01': { clause: '第1款', name: '申請不合程式', desc: '評議申請書不合程式或不備其他要件，經通知補正逾期未補正。' },
-      'R02': { clause: '第2款', name: '非屬金融消費爭議', desc: '爭端非屬金融服務業提供金融商品或服務所生之民事爭議。' },
-      'R03': { clause: '第3款', name: '未先向業者申訴', desc: '未先向相對金融服務業提出正式申訴即逕行申請評議。' },
-      'R04': { clause: '第4款', name: '申訴處理未逾30日', desc: '向金融服務業提出申訴後，業者處理中尚未逾三十日。' },
-      'R05': { clause: '第5款', name: '逾法定期限(60日)', desc: '於收受金融服務業處理結果翌日起已逾六十日不變期間。' },
-      'R06': { clause: '第6款', name: '當事人不適格', desc: '申請人具專業投資人身分或非契約權利人且無合法代理授權。' },
-      'R07': { clause: '第7款', name: '曾申請評議不成立', desc: '同一爭議標的曾依本法申請評議並作成評議不成立決定。' },
-      'R08': { clause: '第8款', name: '已有確定／成立程序', desc: '已提起民事訴訟判決確定，或經調解、仲裁成立具同一效力。' },
-      'R09': { clause: '第9款', name: '其他規定排除情形', desc: '屬主管機關公告排除事項（如機構定價自主、核保授信政策等）。' }
+    const CLAUSE_META = {
+      'R01': { clause: '第 1 款', name: '申請不合程式', desc: '評議申請書不合程式或不備其他要件，經通知補正逾期未補正。' },
+      'R02': { clause: '第 2 款', name: '非屬金融消費爭議', desc: '爭端非屬金融服務業提供金融商品或服務所生之民事爭議。' },
+      'R03': { clause: '第 3 款', name: '未先向業者申訴', desc: '未先向相對金融服務業提出正式申訴即逕行申請評議。' },
+      'R04': { clause: '第 4 款', name: '申訴處理未逾 30 日', desc: '向金融服務業提出申訴後，業者處理中尚未逾三十日。' },
+      'R05': { clause: '第 5 款', name: '逾法定期限（60 日）', desc: '於收受金融服務業處理結果翌日起已逾六十日不變期間。' },
+      'R06': { clause: '第 6 款', name: '當事人不適格', desc: '申請人具專業投資人身分或非契約權利人且無合法代理授權。' },
+      'R07': { clause: '第 7 款', name: '曾申請評議不成立', desc: '同一爭議標的曾依本法申請評議並作成評議不成立決定。' },
+      'R08': { clause: '第 8 款', name: '已有確定／成立程序', desc: '已提起民事訴訟判決確定，或經調解、仲裁成立具同一效力。' },
+      'R09': { clause: '第 9 款', name: '其他規定排除情形', desc: '屬主管機關公告排除事項（如機構定價自主、核保授信政策等）。' }
     };
 
     // ========================================================
@@ -934,7 +964,6 @@
         hospital: '中心診所醫療財團法人中心綜合醫院',
         setting: '住院',
         issue: '依現有卷證資料，申請人自費接受之鹽水閉合術（費用為「特別處置費-治療處置費95,000元」）是否屬全民健康保險醫療費用支付標準第二部第二章第七節所列舉之手術項目？',
-        model: 'ollama:qwen3:8b',
         rCodes: [],
         rFlags: {},
         rDetails: {},
@@ -977,7 +1006,6 @@
         hospital: '',
         setting: '程序審查',
         issue: '比照友商辦理，理賠支票直接寄給保戶（金保法第24條第2項第2款：非屬金融消費爭議）',
-        model: 'classified；Case:validated_draft',
         rCodes: ['R02'],
         rFlags: { R01: 'NO', R02: 'YES', R03: 'NO', R04: 'NO', R05: 'NO', R06: 'NO', R07: 'NO', R08: 'NO', R09: 'NO' },
         rDetails: { R02: { '程序情境類型': '內部行政、經營管理或人事事項' } },
@@ -1011,6 +1039,13 @@
       return m[2] === '萬' ? base * 10000 : base;
     }
 
+    function updateConnectionLabels(text) {
+      const statusEl = document.getElementById('db-connection-status');
+      const mobileStatusEl = document.getElementById('mobile-db-status');
+      if (statusEl) statusEl.innerText = text;
+      if (mobileStatusEl) mobileStatusEl.innerText = text;
+    }
+
     function loadDataSource(filename) {
       return new Promise((resolve, reject) => {
         Papa.parse(`./${filename}`, {
@@ -1031,9 +1066,8 @@
 
     async function reloadAllDatabase() {
       const refreshIcon = document.getElementById('crawler-refresh-icon');
-      const statusEl = document.getElementById('db-connection-status');
       if (refreshIcon) refreshIcon.classList.add('animate-spin');
-      if (statusEl) statusEl.innerText = '正在同步資料庫...';
+      updateConnectionLabels('正在同步資料庫...');
 
       const fileList = [
         'llm_cases.csv',
@@ -1069,15 +1103,15 @@
         buildMergedDataset();
 
         if (loadedCount === fileList.length) {
-          if (statusEl) statusEl.innerText = '全庫十四表連線正常';
+          updateConnectionLabels('全庫十四表連線正常');
           showToast(`資料庫載入完成，共彙整 ${portalState.mergedCases.length.toLocaleString()} 件評議決定書`, 'check-circle-2');
         } else {
-          if (statusEl) statusEl.innerText = `已載入 ${loadedCount}/${fileList.length} 份資料表`;
+          updateConnectionLabels(`已載入 ${loadedCount}/${fileList.length} 份資料表`);
           showToast(`已載入 ${portalState.mergedCases.length.toLocaleString()} 件（部分資料表尚未同步）`, 'alert-circle');
         }
       } else {
         portalState.mergedCases = FALLBACK_SAMPLE_CASES;
-        if (statusEl) statusEl.innerText = '本機離線模式（請點「本機選取檔案」）';
+        updateConnectionLabels('本機預覽模式（請點選取檔案）');
         showToast('瀏覽器安全性限制無法自動讀取本機檔案，請點擊「本機選取檔案」一次全選資料檔載入，或部署至 GitHub Pages', 'info');
       }
 
@@ -1090,8 +1124,7 @@
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
 
-      const statusEl = document.getElementById('db-connection-status');
-      if (statusEl) statusEl.innerText = '正在解析選取檔案...';
+      updateConnectionLabels('正在解析選取檔案...');
 
       Promise.all(files.map(file => new Promise((resolve) => {
         Papa.parse(file, {
@@ -1116,7 +1149,7 @@
 
         buildMergedDataset();
         updateAllDashboardViews();
-        if (statusEl) statusEl.innerText = `已手動載入 ${parsedFiles.length} 份資料表`;
+        updateConnectionLabels(`已手動載入 ${parsedFiles.length} 份資料表`);
         document.getElementById('crawler-last-sync-time').innerText = new Date().toTimeString().split(' ')[0];
         showToast(`成功匯入 ${portalState.mergedCases.length.toLocaleString()} 件評議決定書！`, 'check-circle-2');
       });
@@ -1172,7 +1205,6 @@
         });
       });
 
-      // 建立 R01~R09 各案號專項細項索引 (key: PDF首頁案號)
       const rDetailByDocId = {};
       ['R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08', 'R09'].forEach(code => {
         (portalState.rawRDetails[code] || []).forEach(row => {
@@ -1203,7 +1235,6 @@
           setting: getColVal(c, '住院或門診') || '不明',
           issue: getColVal(c, '爭點'),
           failedAudit: getColVal(c, '未通過檢核'),
-          model: getColVal(c, '模型'),
           rCodes: [],
           rFlags: {},
           rDetails: {},
@@ -1229,6 +1260,7 @@
         });
 
         const parsedAmt = extractAmountFromText(content);
+        const clauseSummary = rCodes.map(c => CLAUSE_META[c]?.clause).filter(Boolean).join('、');
 
         return {
           recordType: 'inadmissible',
@@ -1245,9 +1277,8 @@
           disputeCategory: category,
           hospital: '',
           setting: '程序審查',
-          issue: content || `本案經程序審查符合金保法第24條第2項不受理事由（${rCodes.join('、') || '法定事由'}）。`,
+          issue: content || `本案經程序審查符合金保法第24條第2項不受理事由（${clauseSummary || '法定事由'}）。`,
           failedAudit: '',
-          model: getColVal(row, '機器分類狀態'),
           rCodes,
           rFlags,
           rDetails: rDetailByDocId[docId] || {},
@@ -1270,11 +1301,11 @@
 
       document.getElementById('stat-total-crawled-badge').innerHTML = `${totalCases.toLocaleString()} <span class="text-xs text-slate-400 font-normal">件</span>`;
       document.getElementById('kpi-total-cases').innerText = totalCases.toLocaleString();
-      document.getElementById('kpi-cases-breakdown').innerText = `實體決定書 ${substantiveCount.toLocaleString()} 件 ｜ 不受理 ${inadmissibleCount.toLocaleString()} 件`;
+      document.getElementById('kpi-cases-breakdown').innerText = `實體 ${substantiveCount.toLocaleString()} 件 ｜ 不受理 ${inadmissibleCount.toLocaleString()} 件`;
       document.getElementById('kpi-total-inadmissible').innerText = inadmissibleCount.toLocaleString();
       document.getElementById('kpi-total-surgeries').innerText = totalSurgeries.toLocaleString();
       document.getElementById('kpi-total-rejections').innerText = totalRejections.toLocaleString();
-      document.getElementById('kpi-syllogism-note').innerText = `含 ${syllogismCaseCount} 件完整法律三段論法精析`;
+      document.getElementById('kpi-syllogism-note').innerText = `含 ${syllogismCaseCount} 件完整三段論法精析`;
 
       const statsSampleBadge = document.getElementById('stats-sample-badge');
       if (statsSampleBadge) {
@@ -1307,6 +1338,16 @@
         activeTab.classList.remove('text-slate-300');
       }
 
+      ['portal-home', 'portal-stats'].forEach(id => {
+        const mBtn = document.getElementById(`mobile-nav-${id}`);
+        if (!mBtn) return;
+        if (id === sectionId) {
+          mBtn.className = 'w-full text-left px-3.5 py-3 rounded-xl text-base font-bold bg-white/15 text-white flex items-center gap-2.5';
+        } else {
+          mBtn.className = 'w-full text-left px-3.5 py-3 rounded-xl text-base font-bold text-slate-200 hover:bg-white/10 flex items-center gap-2.5';
+        }
+      });
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.lucide) lucide.createIcons();
 
@@ -1333,9 +1374,9 @@
       iconEl.setAttribute('data-lucide', iconName);
       if (window.lucide) lucide.createIcons();
 
-      toast.classList.remove('translate-x-[130%]');
+      toast.classList.remove('-translate-y-[180%]', 'sm:translate-x-[130%]');
       setTimeout(() => {
-        toast.classList.add('translate-x-[130%]');
+        toast.classList.add('-translate-y-[180%]', 'sm:translate-x-[130%]');
       }, 3200);
     }
 
@@ -1443,9 +1484,9 @@
 
       dynamicAnalytics.verdictCounts = { '不受理': inadmissibleCount, '不准許': denyCount, '部分准許': partialCount };
 
-      // 指標 01: R01-R09
+      // 指標 01: 第 1～9 款不受理案件分佈（純款次顯示）
       const sortedRCodes = Object.entries(rCounter).sort((a, b) => b[1] - a[1]);
-      dynamicAnalytics.inadmissible1to9.labels = sortedRCodes.map(([code]) => `${code} ${R_CODE_META[code].clause}：${R_CODE_META[code].name}`);
+      dynamicAnalytics.inadmissible1to9.labels = sortedRCodes.map(([code]) => `${CLAUSE_META[code].clause}：${CLAUSE_META[code].name}`);
       dynamicAnalytics.inadmissible1to9.counts = sortedRCodes.map(([, cnt]) => cnt);
 
       // 指標 02: 裁判結果卡片
@@ -1455,25 +1496,25 @@
         const denyPct = ((denyCount / total) * 100).toFixed(1);
         const partialPct = ((partialCount / total) * 100).toFixed(1);
         verdictCardsEl.innerHTML = `
-          <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200">
-            <div class="font-black text-rose-700 text-sm font-mono">${inadmissibleCount.toLocaleString()} (${inadPct}%)</div>
-            <div class="text-rose-800 font-bold">程序不受理</div>
+          <div class="p-2 sm:p-2.5 rounded-lg bg-rose-50 border border-rose-200">
+            <div class="font-black text-rose-700 text-xs sm:text-sm font-mono">${inadmissibleCount.toLocaleString()} (${inadPct}%)</div>
+            <div class="text-rose-800 font-bold mt-0.5">程序不受理</div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">
-            <div class="font-black text-slate-800 text-sm font-mono">${denyCount.toLocaleString()} (${denyPct}%)</div>
-            <div class="text-slate-600 font-bold">實體不准許</div>
+          <div class="p-2 sm:p-2.5 rounded-lg bg-slate-100 border border-slate-200">
+            <div class="font-black text-slate-800 text-xs sm:text-sm font-mono">${denyCount.toLocaleString()} (${denyPct}%)</div>
+            <div class="text-slate-600 font-bold mt-0.5">實體不准許</div>
           </div>
-          <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
-            <div class="font-black text-emerald-700 text-sm font-mono">${partialCount.toLocaleString()} (${partialPct}%)</div>
-            <div class="text-emerald-800 font-bold">部分准許</div>
+          <div class="p-2 sm:p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+            <div class="font-black text-emerald-700 text-xs sm:text-sm font-mono">${partialCount.toLocaleString()} (${partialPct}%)</div>
+            <div class="text-emerald-800 font-bold mt-0.5">部分准許</div>
           </div>
         `;
       }
 
-      // 指標 03: R01 程式缺失細項與補正成效
+      // 指標 03: 第 1 款程式缺失細項與補正成效
       const r01Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R01 || []);
       const r01Total = Math.max(r01Rows.length, 1);
-      document.getElementById('r01-sample-badge').innerText = `R01 樣本：${r01Rows.length.toLocaleString()} 件`;
+      document.getElementById('r01-sample-badge').innerText = `第 1 款樣本：${r01Rows.length.toLocaleString()} 件`;
 
       const outcomeCounts = { '未補正': 0, '補正不足': 0, '部分補正': 0 };
       const initDefectCounter = {};
@@ -1503,8 +1544,8 @@
           const pct = r01Rows.length ? ((cnt / r01Total) * 100).toFixed(1) : '0.0';
           const bg = label === '未補正' ? 'bg-rose-50 border-rose-200 text-rose-800' : (label === '補正不足' ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-cyan-50 border-cyan-200 text-cyan-800');
           return `
-            <div class="p-2.5 rounded-xl border ${bg}">
-              <div class="font-black font-mono text-sm">${cnt} 件 (${pct}%)</div>
+            <div class="p-2 sm:p-2.5 rounded-xl border ${bg}">
+              <div class="font-black font-mono text-xs sm:text-sm">${cnt} 件 (${pct}%)</div>
               <div class="font-bold mt-0.5">${label}</div>
             </div>
           `;
@@ -1515,16 +1556,16 @@
       if (r01DefectsEl) {
         const topDefects = Object.entries(initDefectCounter).sort((a, b) => b[1] - a[1]).slice(0, 5);
         if (topDefects.length === 0) {
-          r01DefectsEl.innerHTML = '<div class="text-xs text-slate-400">尚無 R01 細項資料</div>';
+          r01DefectsEl.innerHTML = '<div class="text-xs text-slate-400">尚無第 1 款細項資料</div>';
         } else {
           r01DefectsEl.innerHTML = topDefects.map(([defect, initCnt], idx) => {
             const remCnt = remDefectCounter[defect] || 0;
             const pct = ((initCnt / r01Total) * 100).toFixed(1);
             return `
               <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 text-xs">
                   <span class="font-bold text-slate-800">${idx + 1}. ${defect}</span>
-                  <span class="font-mono font-bold text-purple-700">初始 ${initCnt} 件 (${pct}%) ｜ 未消滅 ${remCnt} 件</span>
+                  <span class="font-mono font-bold text-purple-700 text-[11px] sm:text-xs">初始 ${initCnt} 件 (${pct}%) ｜ 未消滅 ${remCnt} 件</span>
                 </div>
                 <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                   <div class="bg-purple-600 h-full rounded-full" style="width: ${Math.min(100, Number(pct))}%"></div>
@@ -1535,9 +1576,9 @@
         }
       }
 
-      // 指標 04: R02 非屬金融消費爭議情境分布
+      // 指標 04: 第 2 款非屬金融消費爭議情境分布
       const r02Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R02 || []);
-      document.getElementById('r02-sample-badge').innerText = `R02 樣本：${r02Rows.length.toLocaleString()} 件`;
+      document.getElementById('r02-sample-badge').innerText = `第 2 款樣本：${r02Rows.length.toLocaleString()} 件`;
       const r02Counter = {};
       r02Rows.forEach(row => {
         const raw = getColVal(row, '程序情境類型');
@@ -1553,10 +1594,10 @@
         chartR02Instance.update();
       }
 
-      // 指標 05: R06 當事人不適格態樣與主體拆解
+      // 指標 05: 第 6 款當事人不適格態樣與主體拆解
       const r06Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R06 || []);
       const r06Total = Math.max(r06Rows.length, 1);
-      document.getElementById('r06-sample-badge').innerText = `R06 樣本：${r06Rows.length.toLocaleString()} 件`;
+      document.getElementById('r06-sample-badge').innerText = `第 6 款樣本：${r06Rows.length.toLocaleString()} 件`;
       const subjCounter = { '申請人': 0, '相對人': 0, '雙方': 0 };
       const r06ScenarioCounter = {};
       r06Rows.forEach(row => {
@@ -1574,8 +1615,8 @@
         r06SubjEl.innerHTML = Object.entries(subjCounter).map(([subj, cnt]) => {
           const pct = r06Rows.length ? ((cnt / r06Total) * 100).toFixed(1) : '0.0';
           return `
-            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950">
-              <div class="font-black font-mono text-sm">${cnt} 件 (${pct}%)</div>
+            <div class="p-2 sm:p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950">
+              <div class="font-black font-mono text-xs sm:text-sm">${cnt} 件 (${pct}%)</div>
               <div class="font-bold mt-0.5">${subj}不適格</div>
             </div>
           `;
@@ -1588,22 +1629,22 @@
           const pct = ((cnt / r06Total) * 100).toFixed(1);
           return `
             <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 text-xs">
                 <span class="font-bold text-slate-800">${idx + 1}. ${scen}</span>
-                <span class="font-mono font-bold text-amber-700">${cnt} 件 (${pct}%)</span>
+                <span class="font-mono font-bold text-amber-700 text-[11px] sm:text-xs">${cnt} 件 (${pct}%)</span>
               </div>
               <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                 <div class="bg-amber-500 h-full rounded-full" style="width: ${Math.min(100, Number(pct) * 1.8)}%"></div>
               </div>
             </div>
           `;
-        }).join('') : '<div class="text-xs text-slate-400">尚無 R06 細項資料</div>';
+        }).join('') : '<div class="text-xs text-slate-400">尚無第 6 款細項資料</div>';
       }
 
-      // 指標 06: R08 既有司法／調解程序排他結構
+      // 指標 06: 第 8 款既有司法／調解程序排他結構
       const r08Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R08 || []);
       const r08Total = Math.max(r08Rows.length, 1);
-      document.getElementById('r08-sample-badge').innerText = `R08 樣本：${r08Rows.length.toLocaleString()} 件`;
+      document.getElementById('r08-sample-badge').innerText = `第 8 款樣本：${r08Rows.length.toLocaleString()} 件`;
       const r08Counter = {};
       r08Rows.forEach(row => {
         const t = getColVal(row, '既有程序類型');
@@ -1621,17 +1662,17 @@
           const pct = r08Rows.length ? ((cnt / r08Total) * 100).toFixed(1) : '0.0';
           return `
             <div class="p-2 rounded-lg bg-teal-50 border border-teal-200">
-              <div class="font-black text-teal-800 text-sm font-mono">${cnt} (${pct}%)</div>
-              <div class="text-teal-900 font-bold">${label}</div>
+              <div class="font-black text-teal-800 text-xs sm:text-sm font-mono">${cnt} (${pct}%)</div>
+              <div class="text-teal-900 font-bold mt-0.5">${label}</div>
             </div>
           `;
         }).join('');
       }
 
-      // 指標 07: R09 主管機關排除事由細分
+      // 指標 07: 第 9 款主管機關排除事由細分
       const r09Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R09 || []);
       const r09Total = Math.max(r09Rows.length, 1);
-      document.getElementById('r09-sample-badge').innerText = `R09 樣本：${r09Rows.length.toLocaleString()} 件`;
+      document.getElementById('r09-sample-badge').innerText = `第 9 款樣本：${r09Rows.length.toLocaleString()} 件`;
       const r09Counter = {};
       r09Rows.forEach(row => {
         const raw = getColVal(row, '程序情境類型');
@@ -1647,19 +1688,19 @@
           const pct = ((cnt / r09Total) * 100).toFixed(1);
           return `
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs sm:text-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 text-xs sm:text-sm">
                 <span class="font-bold text-slate-800">${idx + 1}. ${scen}</span>
-                <span class="font-mono font-bold text-indigo-700">${cnt} 件 (${pct}%)</span>
+                <span class="font-mono font-bold text-indigo-700 text-xs">${cnt} 件 (${pct}%)</span>
               </div>
               <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                 <div class="bg-indigo-600 h-full rounded-full" style="width: ${Math.min(100, Number(pct))}%"></div>
               </div>
             </div>
           `;
-        }).join('') : '<div class="text-xs text-slate-400">尚無 R09 細項資料</div>';
+        }).join('') : '<div class="text-xs text-slate-400">尚無第 9 款細項資料</div>';
       }
 
-      // 指標 08: R04 / R05 時效與 R07 重複申請態樣
+      // 指標 08: 第 4、5 款時效與第 7 款重複申請態樣
       const r04Rows = filterRDetailRowsByPeriod(portalState.rawRDetails.R04 || []);
       document.getElementById('r04-count-badge').innerText = `${r04Rows.length} 件`;
       const r04Days = r04Rows.map(r => Number(getColVal(r, '相隔日數'))).filter(n => !isNaN(n) && n > 0);
@@ -1667,7 +1708,7 @@
       const r04Med = r04Days.length ? calcMedian(r04Days) : '-';
       document.getElementById('r04-timing-stats').innerHTML = `
         <div>可確認日期樣本：<strong>${r04Days.length} 件</strong>（全數未滿 30 日）</div>
-        <div>平均申訴後送件日數：<strong class="font-mono text-amber-800">${r04Mean} 天</strong>（中位數 <strong>${r04Med} 天</strong>）</div>
+        <div>平均申訴後送件：<strong class="font-mono text-amber-800">${r04Mean} 天</strong>（中位數 <strong>${r04Med} 天</strong>）</div>
         <div>最短僅申訴後 <strong class="font-mono">${r04Days.length ? Math.min(...r04Days) : '-'} 天</strong> 即提出評議申請</div>
       `;
 
@@ -1678,7 +1719,7 @@
       const r05FromReply = r05Rows.filter(r => getColVal(r, '60日期限起算類型') === '收受申訴處理結果').length;
       document.getElementById('r05-timing-stats').innerHTML = `
         <div>起算類型：<strong>${r05FromReply} 件</strong>（${r05Rows.length ? ((r05FromReply / r05Rows.length) * 100).toFixed(1) : 0}%）為收受處理結果起算</div>
-        <div>可確認逾期日數中位數：<strong class="font-mono text-rose-700">${r05Med} 天</strong>（法定上限 60 天）</div>
+        <div>可確認逾期中位數：<strong class="font-mono text-rose-700">${r05Med} 天</strong>（法定上限 60 天）</div>
         <div>區間落點：<strong class="font-mono">${r05Days.length ? `${Math.min(...r05Days)} ～ ${Math.max(...r05Days)} 天` : '-'}</strong></div>
       `;
 
@@ -1706,7 +1747,7 @@
               </div>
             </div>
           `;
-        }).join('') : '<div class="text-xs text-slate-400">尚無 R07 細項資料</div>';
+        }).join('') : '<div class="text-xs text-slate-400">尚無第 7 款細項資料</div>';
       }
 
       // 指標 09: 實體引用條款熱度 Top 5
@@ -1725,12 +1766,12 @@
       if (lawsContainer) {
         lawsContainer.innerHTML = dynamicAnalytics.top5Laws.length ? dynamicAnalytics.top5Laws.map(item => `
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-              <div class="flex items-center gap-2 font-bold text-slate-800">
-                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-800 flex items-center justify-center font-mono text-xs font-black shrink-0">${item.rank}</span>
-                <span>${item.law}</span>
+            <div class="flex items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex items-start sm:items-center gap-2 font-bold text-slate-800">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-800 flex items-center justify-center font-mono text-xs font-black shrink-0 mt-0.5 sm:mt-0">${item.rank}</span>
+                <span class="leading-snug">${item.law}</span>
               </div>
-              <span class="font-mono font-bold text-indigo-700 shrink-0 ml-2">${item.count} 次 (${item.pct}%)</span>
+              <span class="font-mono font-bold text-indigo-700 shrink-0 text-xs">${item.count} 次 (${item.pct}%)</span>
             </div>
             <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
               <div class="bg-indigo-600 h-full rounded-full" style="width: ${Math.min(100, item.pct * 3.2)}%"></div>
@@ -1798,18 +1839,18 @@
 
       container.innerHTML = list.map(s => `
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-            <div class="flex items-center gap-2 font-bold text-slate-800">
-              <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center font-mono text-xs font-black shrink-0">${s.rank}</span>
-              <span class="line-clamp-1" title="${s.name}">${s.name}</span>
+          <div class="flex items-start sm:items-center justify-between text-xs sm:text-sm gap-2">
+            <div class="flex items-start sm:items-center gap-2 font-bold text-slate-800 min-w-0">
+              <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center font-mono text-xs font-black shrink-0 mt-0.5 sm:mt-0">${s.rank}</span>
+              <span class="line-clamp-2 sm:line-clamp-1 leading-snug" title="${s.name}">${s.name}</span>
             </div>
-            <span class="font-mono font-bold text-amber-700 shrink-0">${s.count} 筆 (${s.pct}%)</span>
+            <span class="font-mono font-bold text-amber-700 shrink-0 text-xs">${s.count} 筆 (${s.pct}%)</span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 sm:gap-3">
             <div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
               <div class="bg-amber-500 h-full rounded-full" style="width: ${Math.min(100, s.pct * 5)}%"></div>
             </div>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium shrink-0">${s.tag}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium shrink-0 max-w-[140px] truncate">${s.tag}</span>
           </div>
         </div>
       `).join('');
@@ -1835,9 +1876,9 @@
         const panel = document.getElementById(`search-panel-${m}`);
         if (tab) {
           if (m === mode) {
-            tab.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white shadow-sm transition flex items-center gap-1.5";
+            tab.className = "flex-1 xl:flex-initial justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white shadow-sm transition flex items-center gap-1.5 whitespace-nowrap";
           } else {
-            tab.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5";
+            tab.className = "flex-1 xl:flex-initial justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-1.5 whitespace-nowrap";
           }
         }
         if (panel) {
@@ -1878,7 +1919,7 @@
       const scored = portalState.mergedCases.map(doc => {
         const surText = doc.surgeries.map(s => `${s.name} ${s.part} ${s.method}`).join(' ');
         const rejText = doc.rejections.map(r => `${r.basis} ${r.mismatch}`).join(' ');
-        const rText = doc.rCodes.map(c => `${c} ${R_CODE_META[c]?.name || ''}`).join(' ');
+        const rText = doc.rCodes.map(c => `${CLAUSE_META[c]?.clause || ''} ${CLAUSE_META[c]?.name || ''}`).join(' ');
         const corpus = `${doc.disputeCategory} ${doc.diagnosis} ${doc.issue} ${surText} ${rejText} ${rText}`;
         let hitCount = 0;
         tokens.forEach(tk => {
@@ -1950,7 +1991,7 @@
 
       const filtered = portalState.mergedCases.filter(c => {
         const surNames = c.surgeries.map(s => s.name).join(' ').toLowerCase();
-        const rCodesStr = (c.rCodes || []).join(' ').toLowerCase();
+        const clausesStr = (c.rCodes || []).map(code => `${CLAUSE_META[code]?.clause || ''} ${CLAUSE_META[code]?.name || ''}`).join(' ').toLowerCase();
         const matchQuery = !query || 
           c.caseNo.toLowerCase().includes(query) ||
           c.disputeCategory.toLowerCase().includes(query) ||
@@ -1958,7 +1999,7 @@
           c.hospital.toLowerCase().includes(query) ||
           c.issue.toLowerCase().includes(query) ||
           surNames.includes(query) ||
-          rCodesStr.includes(query);
+          clausesStr.includes(query);
 
         const matchSetting = settingFilter === 'all' || c.setting === settingFilter;
         const matchVerdict = verdictFilter === 'all' || c.verdict === verdictFilter;
@@ -1986,9 +2027,13 @@
       }
     }
 
+    // ========================================================
+    // 雙模式列表渲染（手機／直立平板卡片流 ＋ 桌機表格）
+    // ========================================================
     function renderDecisionFeed() {
       const tbody = document.getElementById('decision-feed-tbody');
-      if (!tbody) return;
+      const mobileContainer = document.getElementById('decision-feed-mobile-cards');
+      if (!tbody || !mobileContainer) return;
 
       const total = portalState.filteredList.length;
       const totalPages = Math.max(1, Math.ceil(total / portalState.pageSize));
@@ -2005,6 +2050,7 @@
       document.getElementById('btn-next-page').disabled = portalState.currentPage >= totalPages;
 
       tbody.innerHTML = '';
+      mobileContainer.innerHTML = '';
 
       if (pageItems.length === 0) {
         tbody.innerHTML = `
@@ -2013,6 +2059,11 @@
               查無符合篩選條件之評議決定書，請調整查詢條件或點擊重置。
             </td>
           </tr>
+        `;
+        mobileContainer.innerHTML = `
+          <div class="py-8 px-4 text-center text-slate-400 text-sm bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            查無符合篩選條件之評議決定書，請調整查詢條件或點擊重置。
+          </div>
         `;
         return;
       }
@@ -2028,25 +2079,27 @@
           : (isPartial ? 'bg-emerald-500' : 'bg-slate-500');
 
         const simBadgeHtml = (portalState.showSimilarityInFeed && c._similarityScore)
-          ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border border-cyan-300 text-[11px] font-mono font-black whitespace-nowrap">相似度 ${c._similarityScore}%</span>`
+          ? `<span class="inline-block px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border border-cyan-300 text-[11px] font-mono font-black whitespace-nowrap">相似度 ${c._similarityScore}%</span>`
           : '';
 
         const llmBadges = [];
         if (c.rCodes && c.rCodes.length > 0) {
           c.rCodes.forEach(code => {
-            const meta = R_CODE_META[code];
-            llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-xs font-mono font-bold whitespace-nowrap">${code} ${meta ? meta.name : ''}</span>`);
+            const meta = CLAUSE_META[code];
+            if (meta) {
+              llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-[11px] sm:text-xs font-bold whitespace-nowrap">${meta.clause}：${meta.name}</span>`);
+            }
           });
         }
         if (c.syllogisms && c.syllogisms.length > 0) {
-          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300 text-xs font-bold whitespace-nowrap">三段論法精析 (${c.syllogisms.length})</span>`);
+          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300 text-[11px] sm:text-xs font-bold whitespace-nowrap">三段論法精析 (${c.syllogisms.length})</span>`);
         }
         if (c.surgeries && c.surgeries.length > 0) {
           const methodTag = c.surgeries[0].method ? `・${c.surgeries[0].method}` : '';
-          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold whitespace-nowrap">手術萃取 (${c.surgeries.length})${methodTag}</span>`);
+          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] sm:text-xs font-bold whitespace-nowrap">手術萃取 (${c.surgeries.length})${methodTag}</span>`);
         }
         if (c.rejections && c.rejections.length > 0) {
-          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold whitespace-nowrap">實體駁回依據 (${c.rejections.length}條)</span>`);
+          llmBadges.push(`<span class="inline-block w-fit px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] sm:text-xs font-bold whitespace-nowrap">實體駁回依據 (${c.rejections.length}條)</span>`);
         }
 
         const subLine = c.surgeries.length > 0 ? c.surgeries[0].name : (c.claimTarget || c.issue);
@@ -2058,6 +2111,7 @@
           ? `<div class="text-slate-600">標的：${c.claimAmountStr}</div><div class="text-[11px] text-rose-600 font-bold mt-0.5">程序駁回</div>`
           : `<div class="text-slate-600">請求：${c.claimAmountStr || '-'}</div><div class="font-bold text-gov-800 text-xs mt-0.5">准許：${c.awardedAmountStr || '0元'}</div>`;
 
+        // 1. 桌機版表格列
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/80 transition-colors';
         tr.innerHTML = `
@@ -2067,7 +2121,7 @@
                 <i data-lucide="brain-circuit" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span>${c.caseNo}</span>
               </div>
-              ${simBadgeHtml}
+              <div class="mt-1">${simBadgeHtml}</div>
             </button>
           </td>
           <td class="py-3 px-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded text-xs font-bold ${settingBadge}">${c.setting}</span></td>
@@ -2088,13 +2142,48 @@
           </td>
         `;
         tbody.appendChild(tr);
+
+        // 2. 手機／直立平板專用卡片
+        const card = document.createElement('div');
+        card.onclick = () => openDecisionDossier(c.caseNo);
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white active:bg-slate-100 transition cursor-pointer space-y-2.5 shadow-sm';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-mono font-bold text-gov-700 text-sm inline-flex items-center gap-1.5">
+                <i data-lucide="brain-circuit" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span>${c.caseNo}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${settingBadge}">${c.setting}</span>
+                ${simBadgeHtml}
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${badgeClass} text-xs font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>${c.verdict}
+            </span>
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm leading-snug">${c.disputeCategory || '未載明類型'}</div>
+            <p class="text-xs text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">${subLine || '-'}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+            <div class="flex flex-wrap gap-1">
+              ${llmBadges.join('') || '<span class="text-[11px] text-slate-400">一般標註</span>'}
+            </div>
+            <div class="text-[11px] font-mono font-bold text-slate-700 ml-auto">
+              ${isInadmissible ? `標的：${c.claimAmountStr}` : `請求：${c.claimAmountStr || '-'} ｜ 准許：${c.awardedAmountStr || '0元'}`}
+            </div>
+          </div>
+        `;
+        mobileContainer.appendChild(card);
       });
 
       if (window.lucide) lucide.createIcons();
     }
 
     // ========================================================
-    // 案件詳情視窗（整合 R01-R09 細項屬性，無原文抽屜）
+    // 案件詳情視窗（純款次顯示，不顯示模型名稱與內部編碼）
     // ========================================================
     function formatRDetailSummary(code, detailRow) {
       if (!detailRow) return '';
@@ -2117,17 +2206,17 @@
       portalState.activeModalDoc = doc;
 
       const isInadmissible = doc.recordType === 'inadmissible';
+      const clauseListStr = (doc.rCodes || []).map(c => CLAUSE_META[c]?.clause).filter(Boolean).join('、');
 
       document.getElementById('modal-doc-id').innerText = doc.caseNo;
       document.getElementById('modal-doc-industry-badge').innerText = isInadmissible ? '程序不受理決定書' : `${doc.setting}實體決定書`;
-      document.getElementById('modal-doc-model-badge').innerText = doc.model || '結構化標註完成';
       document.getElementById('modal-doc-title').innerText = `${doc.disputeCategory || '金融消費爭議'} 爭點與結構化精析`;
       
       if (isInadmissible) {
         document.getElementById('modal-kpi1-label').innerText = '請求金額／程序狀態';
         document.getElementById('modal-doc-amount').innerText = doc.claimAmountStr !== '-' ? `請求 ${doc.claimAmountStr}（程序駁回）` : '純程序不受理案件';
         document.getElementById('modal-kpi2-label').innerText = '原始爭議類型與適用款次';
-        document.getElementById('modal-doc-hospital').innerText = `${doc.disputeCategory}（${doc.rCodes.join('、') || '法定不受理'}）`;
+        document.getElementById('modal-doc-hospital').innerText = `${doc.disputeCategory}（金保法第24條第2項${clauseListStr || '法定事由'}）`;
       } else {
         document.getElementById('modal-kpi1-label').innerText = '請求金額 / 准許金額 / 已給付';
         document.getElementById('modal-doc-amount').innerText = `請求 ${doc.claimAmountStr || '-'} ｜ 准許 ${doc.awardedAmountStr || '0元'}${doc.paidAmountStr ? ` (已給付 ${doc.paidAmountStr})` : ''}`;
@@ -2139,18 +2228,18 @@
       verdictEl.innerText = doc.verdict;
       verdictEl.className = `font-bold text-base mt-1 ${doc.verdict.includes('部分') ? 'text-emerald-700' : 'text-rose-700'}`;
 
-      // Section 1: 標籤區
       const tagsContainer = document.getElementById('modal-nlp-tags');
       const evidenceEl = document.getElementById('modal-surgery-evidence');
 
       if (isInadmissible) {
-        document.getElementById('modal-sec1-title').innerHTML = `<i data-lucide="shield-x" class="w-4 h-4"></i><span>金保法第 24 條第 2 項不受理款次標註（R01–R09）</span>`;
+        document.getElementById('modal-sec1-title').innerHTML = `<i data-lucide="shield-x" class="w-4 h-4 shrink-0"></i><span>金保法第 24 條第 2 項不受理款次標註</span>`;
         const rTags = (doc.rCodes || []).map(code => {
-          const meta = R_CODE_META[code];
-          return `<span class="px-3 py-1 rounded bg-rose-950 border border-rose-500/60 text-xs font-bold text-rose-200">${code}（${meta?.clause || ''}）：${meta?.name || ''}</span>`;
-        });
-        tagsContainer.innerHTML = rTags.join('') || '<span class="text-xs text-slate-400">未標註特定 R Code</span>';
-        const firstDesc = doc.rCodes[0] && R_CODE_META[doc.rCodes[0]] ? R_CODE_META[doc.rCodes[0]].desc : '';
+          const meta = CLAUSE_META[code];
+          if (!meta) return '';
+          return `<span class="px-2.5 sm:px-3 py-1 rounded bg-rose-950 border border-rose-500/60 text-xs font-bold text-rose-200">${meta.clause}：${meta.name}</span>`;
+        }).filter(Boolean);
+        tagsContainer.innerHTML = rTags.join('') || '<span class="text-xs text-slate-400">未標註特定款次</span>';
+        const firstDesc = doc.rCodes[0] && CLAUSE_META[doc.rCodes[0]] ? CLAUSE_META[doc.rCodes[0]].desc : '';
         if (firstDesc) {
           evidenceEl.innerHTML = `<strong class="text-rose-300">主要不受理法理說明：</strong>${firstDesc}`;
           evidenceEl.classList.remove('hidden');
@@ -2158,7 +2247,7 @@
           evidenceEl.classList.add('hidden');
         }
       } else {
-        document.getElementById('modal-sec1-title').innerHTML = `<i data-lucide="stethoscope" class="w-4 h-4"></i><span>萃取手術處置與保單商品特徵</span>`;
+        document.getElementById('modal-sec1-title').innerHTML = `<i data-lucide="stethoscope" class="w-4 h-4 shrink-0"></i><span>萃取手術處置與保單商品特徵</span>`;
         const surgeryTags = doc.surgeries.map(s => {
           const meta = [s.part, s.method].filter(Boolean).join(' / ');
           return `<span class="px-2.5 py-1 rounded bg-slate-800 border border-amber-500/50 text-xs font-bold text-amber-300"># ${s.name}${meta ? ` (${meta})` : ''}</span>`;
@@ -2176,13 +2265,12 @@
         }
       }
 
-      // Section 2: 法律三段論法
       const sylSection = document.getElementById('modal-syllogism-section');
       const sylList = document.getElementById('modal-syllogism-list');
       if (doc.syllogisms && doc.syllogisms.length > 0) {
         sylSection.classList.remove('hidden');
         sylList.innerHTML = doc.syllogisms.map(sy => `
-          <div class="p-5 rounded-xl bg-purple-50/60 border border-purple-200 space-y-3 text-sm">
+          <div class="p-4 sm:p-5 rounded-xl bg-purple-50/60 border border-purple-200 space-y-3 text-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 pb-2">
               <span class="font-black text-purple-900">請求項目 ${sy.seq}：${sy.item}（${sy.lawFull || sy.lawShort}）</span>
               <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">三段論法檢核：${sy.groupAudit || '通過'}</span>
@@ -2204,14 +2292,13 @@
                 <p class="text-xs text-slate-500 leading-relaxed">${sy.conclusionText}</p>
               </div>
             </div>
-            ${sy.reviewNote ? `<div class="text-xs text-purple-900 bg-purple-100/70 p-2.5 rounded-lg"><strong>AI 邏輯審查說明：</strong>${sy.reviewNote}</div>` : ''}
+            ${sy.reviewNote ? `<div class="text-xs text-purple-900 bg-purple-100/70 p-2.5 rounded-lg"><strong>邏輯審查說明：</strong>${sy.reviewNote}</div>` : ''}
           </div>
         `).join('');
       } else {
         sylSection.classList.add('hidden');
       }
 
-      // Section 3: 左右對照
       document.getElementById('modal-doc-summary').innerHTML = `
         <div><strong class="text-blue-900">【請求內容／標的】</strong>${doc.claimTarget || '無'}</div>
         <div class="pt-2 border-t border-blue-200/70"><strong class="text-blue-900">【核心爭點／審查摘要】</strong>${doc.issue || '無'}</div>
@@ -2219,8 +2306,8 @@
 
       const reasonsEl = document.getElementById('modal-doc-reasons');
       if (isInadmissible) {
-        document.getElementById('modal-sec3-right-title').innerText = '金保法第 24 條第 2 項 R01–R09 逐款檢核與專項結構化明細';
-        reasonsEl.innerHTML = Object.entries(R_CODE_META).map(([code, meta]) => {
+        document.getElementById('modal-sec3-right-title').innerText = '金保法第 24 條第 2 項第 1～9 款逐款檢核與專項明細';
+        reasonsEl.innerHTML = Object.entries(CLAUSE_META).map(([code, meta]) => {
           const status = doc.rFlags[code] || (doc.rCodes.includes(code) ? 'YES' : 'NO');
           const isHit = status === 'YES';
           const isUnclear = status === 'UNCLEAR';
@@ -2228,13 +2315,13 @@
             ? 'bg-rose-100/80 border-rose-300 text-rose-950 font-bold'
             : (isUnclear ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-white border-slate-200 text-slate-500');
           const badge = isHit
-            ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-mono font-bold">YES 該當</span>'
-            : (isUnclear ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[11px] font-mono font-bold">UNCLEAR</span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[11px] font-mono">NO</span>');
+            ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold shrink-0">該當</span>'
+            : (isUnclear ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[11px] font-bold shrink-0">待確認</span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[11px]">未該當</span>');
           const subDetail = isHit ? formatRDetailSummary(code, doc.rDetails[code]) : '';
           return `
             <div class="p-2.5 rounded-lg border space-y-1 ${rowStyle}">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs">${code}（${meta.clause}）${meta.name}</span>
+                <span class="text-xs">${meta.clause}：${meta.name}</span>
                 ${badge}
               </div>
               ${subDetail ? `<div class="text-[11px] font-normal text-rose-900 bg-white/80 px-2 py-1 rounded border border-rose-200">${subDetail}</div>` : ''}
@@ -2246,7 +2333,7 @@
         if (doc.rejections.length > 0) {
           reasonsEl.innerHTML = doc.rejections.map(r => `
             <div class="p-3 rounded-lg bg-white border border-rose-200/80 space-y-1">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-black text-rose-800">${r.seq ? `#${r.seq} ` : ''}${r.basis}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">檢核：${r.audit || '通過'}</span>
               </div>
@@ -2258,7 +2345,6 @@
         }
       }
 
-      // Section 4: 智慧關聯相似前案
       const similarContainer = document.getElementById('modal-similar-cases-list');
       const targetPart = doc.surgeries[0]?.part || '';
       const targetCat = doc.disputeCategory;
@@ -2272,16 +2358,19 @@
       if (related.length === 0) {
         similarContainer.innerHTML = `<div class="col-span-2 p-4 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">目前無同爭議類型或同部位之其他前案。</div>`;
       } else {
-        similarContainer.innerHTML = related.map(sim => `
-          <div onclick="openDecisionDossier('${sim.caseNo}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-cyan-500 bg-slate-50 hover:bg-cyan-50/30 transition text-xs space-y-1.5 cursor-pointer">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900 font-mono">${sim.caseNo}</span>
-              <span class="font-bold ${sim.verdict.includes('部分') ? 'text-emerald-700' : 'text-rose-700'}">${sim.verdict}</span>
+        similarContainer.innerHTML = related.map(sim => {
+          const simClauses = sim.rCodes.map(c => CLAUSE_META[c]?.clause).filter(Boolean).join('、');
+          return `
+            <div onclick="openDecisionDossier('${sim.caseNo}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-cyan-500 bg-slate-50 hover:bg-cyan-50/30 transition text-xs space-y-1.5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 font-mono">${sim.caseNo}</span>
+                <span class="font-bold ${sim.verdict.includes('部分') ? 'text-emerald-700' : 'text-rose-700'}">${sim.verdict}</span>
+              </div>
+              <div class="text-slate-700 font-bold">${sim.disputeCategory} ${simClauses ? `(${simClauses})` : ''}</div>
+              <p class="text-slate-500 line-clamp-2 leading-relaxed">${sim.issue}</p>
             </div>
-            <div class="text-slate-700 font-bold">${sim.disputeCategory} ${sim.rCodes.length ? `(${sim.rCodes.join('、')})` : ''}</div>
-            <p class="text-slate-500 line-clamp-2 leading-relaxed">${sim.issue}</p>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const modal = document.getElementById('decision-detail-modal');
@@ -2298,7 +2387,7 @@
       const doc = portalState.activeModalDoc;
       if (!doc) return;
       const detailSummary = doc.recordType === 'inadmissible'
-        ? `適用不受理款次：${doc.rCodes.map(c => `${c} ${R_CODE_META[c]?.name || ''}`).join('、')}`
+        ? `適用不受理款次：${doc.rCodes.map(c => `${CLAUSE_META[c]?.clause || ''} ${CLAUSE_META[c]?.name || ''}`).join('、')}`
         : doc.rejections.map(r => `- [${r.basis}] ${r.mismatch}`).join('\n');
       const reportText = `【評議決定書爭點分析報告】\n評議字號：${doc.caseNo} (${doc.setting})\n爭議類型：${doc.disputeCategory}\n評議結果：${doc.verdict}\n【核心爭點／請求內容】${doc.issue}\n【法律依據與事由】\n${detailSummary}`;
       const t = document.createElement('textarea');
@@ -2327,7 +2416,7 @@
         c.disputeCategory,
         c.claimAmountStr,
         c.awardedAmountStr || '0',
-        c.rCodes.join(';'),
+        c.rCodes.map(code => CLAUSE_META[code]?.clause || code).join(';'),
         c.rejections.length,
         c.surgeries.length
       ]);
@@ -2351,6 +2440,11 @@
     let chartR08Instance = null;
     let chartProcessingDaysInstance = null;
 
+    function truncateChartLabel(label, maxLen = 11) {
+      if (!label) return '';
+      return label.length > maxLen ? label.slice(0, maxLen) + '…' : label;
+    }
+
     function initOfficialCharts() {
       if (portalState.chartsInitialized) return;
 
@@ -2361,7 +2455,9 @@
       const ctx6 = document.getElementById('chart-processing-days');
       if (!ctx1 || !ctx2 || !ctxR02 || !ctxR08 || !ctx6) return;
 
-      // 1. R01~R09 不受理總覽
+      const isMobile = window.innerWidth < 640;
+
+      // 1. 第 1～9 款不受理總覽
       chartInadmissibleInstance = new Chart(ctx1, {
         type: 'bar',
         data: {
@@ -2377,10 +2473,27 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => items[0]?.label || ''
+              }
+            }
+          },
           scales: {
-            x: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b' } },
-            y: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 11, weight: 'bold' }, color: '#1e293b' } }
+            x: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, color: '#64748b' } },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Noto Sans TC', size: isMobile ? 10 : 11, weight: 'bold' },
+                color: '#1e293b',
+                callback: function(value) {
+                  const raw = this.getLabelForValue(value);
+                  return isMobile ? truncateChartLabel(raw, 10) : raw;
+                }
+              }
+            }
           }
         }
       });
@@ -2408,13 +2521,13 @@
           plugins: {
             legend: {
               position: 'bottom',
-              labels: { boxWidth: 12, font: { family: 'Noto Sans TC', size: 12, weight: 'bold' }, color: '#334155', padding: 12 }
+              labels: { boxWidth: 11, font: { family: 'Noto Sans TC', size: 11, weight: 'bold' }, color: '#334155', padding: 10 }
             }
           }
         }
       });
 
-      // 4. R02 非屬金融消費爭議情境 Top 8
+      // 4. 第 2 款非屬金融消費爭議情境 Top 8
       chartR02Instance = new Chart(ctxR02, {
         type: 'bar',
         data: {
@@ -2430,15 +2543,32 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => items[0]?.label || ''
+              }
+            }
+          },
           scales: {
-            x: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b' } },
-            y: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 11, weight: 'bold' }, color: '#1e293b' } }
+            x: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, color: '#64748b' } },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Noto Sans TC', size: isMobile ? 10 : 11, weight: 'bold' },
+                color: '#1e293b',
+                callback: function(value) {
+                  const raw = this.getLabelForValue(value);
+                  return isMobile ? truncateChartLabel(raw, 9) : truncateChartLabel(raw, 14);
+                }
+              }
+            }
           }
         }
       });
 
-      // 6. R08 既有程序排他結構
+      // 6. 第 8 款既有程序排他結構
       chartR08Instance = new Chart(ctxR08, {
         type: 'doughnut',
         data: {
@@ -2478,10 +2608,29 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => items[0]?.label || ''
+              }
+            }
+          },
           scales: {
-            x: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 11, weight: 'bold' }, color: '#334155' } },
-            y: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b' } }
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Noto Sans TC', size: isMobile ? 10 : 11, weight: 'bold' },
+                color: '#334155',
+                maxRotation: isMobile ? 45 : 25,
+                minRotation: isMobile ? 35 : 0,
+                callback: function(value) {
+                  const raw = this.getLabelForValue(value);
+                  return truncateChartLabel(raw, isMobile ? 6 : 9);
+                }
+              }
+            },
+            y: { border: { dash: [4, 4] }, ticks: { font: { family: 'JetBrains Mono', size: 10 }, color: '#64748b' } }
           }
         }
       });
@@ -2496,16 +2645,16 @@
         const btn = document.getElementById(id);
         if (!btn) return;
         if (id.endsWith(period)) {
-          btn.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold bg-gov-800 text-white transition";
+          btn.className = "px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gov-800 text-white transition text-center";
         } else {
-          btn.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          btn.className = "px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center";
         }
       });
 
       const subset = getFilteredAnalyticsSubset();
       const statsSampleBadge = document.getElementById('stats-sample-badge');
       if (statsSampleBadge) {
-        statsSampleBadge.innerText = `目前篩選樣本數：${subset.length.toLocaleString()} 篇`;
+        statsSampleBadge.innerText = `目前基準解析決定書：${subset.length.toLocaleString()} 篇`;
       }
       computeAndRenderAnalytics(subset);
       showToast(`已切換統計樣本區間（共 ${subset.length.toLocaleString()} 篇）`, 'calendar');
